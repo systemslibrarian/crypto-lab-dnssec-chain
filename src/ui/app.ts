@@ -59,10 +59,10 @@ function intro(): HTMLElement {
   return el('section', { class: 'intro', 'aria-labelledby': 'intro-heading' }, [
     el('h2', { id: 'intro-heading', text: 'What this is, in plain language' }),
     para(
-      'When you type a name, something has to tell your computer which address it belongs to. DNS does that, and by default it does it with no signatures at all — whoever answers first is believed.'
+      'When you type a name, something has to tell your computer which address it belongs to. DNS provides that information. A resolver can receive records for which it has no cryptographic proof of origin.'
     ),
     para(
-      'DNSSEC adds signatures. Every zone signs its own records, and its parent publishes a fingerprint of the zone’s key, so a chain of vouching runs from a single key built into your resolver all the way down to the answer. This is a completely separate trust system from the certificates your browser checks; the two share no keys and no authorities.'
+      'DNSSEC authenticates signed record sets when the resolver can validate a chain from a configured trust anchor. A signed alias authenticates the alias itself. If its destination is in an unsigned zone, the destination address is still unauthenticated. This is a completely separate trust system from the certificates your browser checks; the two share no keys and no authorities.'
     ),
     para(
       'The hard part is signing a NEGATIVE. A zone cannot sign “that name does not exist” for every name that does not exist — there are infinitely many. So it signs the GAPS between the names that do exist, and hands you the neighbours as proof. That works, and it is also a directory. Following the gaps is the fourth tab, and it is the thing to look at first.'

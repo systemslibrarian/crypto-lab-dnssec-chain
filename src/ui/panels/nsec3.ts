@@ -330,7 +330,7 @@ export function renderNsec3Panel(host: HTMLElement): void {
       el('div', { class: 'callout callout-warn' }, [
         el('p', {}, [
           el('strong', { text: 'NSEC3 replaces trivial walking with an offline guessing problem. ' }),
-          'Predictable labels remain recoverable despite added iterations; sufficiently unpredictable labels do not. It is not a fix for enumeration and it was never claimed to be one — RFC 5155 says so in its own security considerations.',
+          'RFC 5155 introduced NSEC3 to limit zone disclosure. A denial reveals hashes instead of neighbouring names. Predictable names can still be guessed, so NSEC3 provides no guarantee of name confidentiality.',
         ]),
         el('p', {}, [
           'Said the other way round it becomes false, and that is the version most people carry around: it leads operators to publish internal hostnames in a signed zone believing the hashing conceals them. It does not conceal them; it prices them.',

@@ -111,7 +111,7 @@ export function renderOnlinePanel(host: HTMLElement): void {
     el('p', {
       class: 'lede',
       text:
-        'If the proof is synthesized per query it can cover almost nothing — just the name that was asked about. There is then no neighbour to hand back, and systematic enumeration stops being practical. The price is an online signing key.',
+        'A minimally covering denial can prove that the requested name is absent without disclosing the next existing name. It limits what each reply reveals. Direct queries can still confirm guessed names. Generating these proofs requires an online signing key.',
     }),
 
     controlGroup(

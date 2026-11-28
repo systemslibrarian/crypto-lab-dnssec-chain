@@ -588,3 +588,10 @@ test('the separate dated root rollover validates with KSK-2024', async ({ page }
     .toHaveAttribute('href', 'https://www.iana.org/dnssec/files');
   await expect(page.locator('#panel-rollover')).toContainText('root-only capture');
 });
+
+test('signed answers and denial privacy have explicit limits', async ({ page }) => {
+  await page.goto('./');
+  await expect(page.getByText(/DNSSEC authenticates signed record sets/)).toContainText('the destination address is still unauthenticated');
+  await page.getByRole('tab', { name: 'Denial on demand' }).click();
+  await expect(page.getByText(/A minimally covering denial/)).toContainText('Direct queries can still confirm guessed names');
+});

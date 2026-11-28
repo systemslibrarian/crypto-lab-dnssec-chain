@@ -105,7 +105,7 @@ The failure modes this lab reproduces, and what each one actually is in the wild
 Three that are subtler, and are called out in the page rather than smoothed over:
 
 - **Opt-Out weakens what a covering NSEC3 proves.** With the flag set, an unsigned delegation may sit inside a covered gap with no record of its own. That is what keeps `.com`'s NSEC3 chain proportional to the number of *signed* domains — and it means a covering record proves less than it appears to.
-- **Online signing trades one risk for another.** Minimally covering denial removes the enumeration problem by putting a private key on an internet-facing server and making every denial a signature operation. That is the property offline signing existed to avoid, and it makes a query-flood into a signature-flood.
+- **Online signing trades one risk for another.** A minimally covering denial withholds the next existing name, although direct queries can still confirm guessed names. This design keeps a signing key online and can require a signature for each new denial. That is the property offline signing existed to avoid, and it makes a query-flood into a signature-flood.
 - **The wildcard half of an NXDOMAIN proof is not optional.** A denial that shows only a covering NSEC, without also showing that no wildcard could have answered, lets an attacker turn a real wildcard answer into a forged NXDOMAIN. This lab checks both halves and shows both.
 
 ---
