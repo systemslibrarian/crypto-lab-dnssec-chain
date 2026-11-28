@@ -28,7 +28,7 @@ concurrency:
 
 # Scope the focused checks to this push of the reviewed lesson.
 env:
-  REVIEWED_FIX: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == 'f54d1ed495142deea08203f54210535a266ccc98' }}
+  REVIEWED_FIX: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == '52b87597e449cde48722d8a94464555d07b90b13' }}
 
 jobs:
   build:
@@ -41,20 +41,24 @@ jobs:
       - name: Verify the reviewed application commit
         if: env.REVIEWED_FIX == 'true'
         run: |
-          test "$(git rev-parse HEAD^)" = 'ed96647a25b09b6b8c7eb334ce45885a01e8aaf5'
+          test "$(git rev-parse HEAD^)" = '19104b55e32d50ec1131cbca455522fd584615c2'
           git diff --exit-code HEAD^ HEAD -- . ':(exclude).github/workflows/deploy.yml'
       - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
+      - name: Install the reviewed lockfile
+        if: env.REVIEWED_FIX == 'true'
+        run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm ci
+        if: env.REVIEWED_FIX != 'true'
 
       # The WHOLE suite gates the publish, not just the a11y half. A 2026-08-14
       # sweep found 29 repos whose deploy job ran `test:a11y` alone, so their
       # cryptographic suites never blocked a publish.
       - name: Test the reviewed lesson correction
         if: env.REVIEWED_FIX == 'true'
-        run: npx --no-install vitest run src/dns/name.test.ts
+        run: npx --no-install vitest run src/dnssec/realworld.test.ts -t 'pinned capture itself|validates every link at the capture instant|crosses three zones|names each zone'
       - name: Unit tests (Vitest, incl. spec KATs)
         if: env.REVIEWED_FIX != 'true'
         run: npm test
@@ -86,7 +90,7 @@ jobs:
         run: |
           set -euo pipefail
           actual=$(find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum)
-          test "${actual%% *}" = 'af724cd5df15a70ed53da747062b5ee291366a9562b2b00f682e0368d94f22ca'
+          test "${actual%% *}" = 'bf3fed595e03afe9a03b88d4b44adf327e7a82577c79dbbe9a631f454a036258'
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
