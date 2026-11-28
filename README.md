@@ -36,6 +36,8 @@ NSEC3 uses hashes in denial proofs and still permits offline guessing of predict
 
 **Not production crypto — a teaching demo.** The cryptography is genuine and the known-answer tests are the specifications' own, but nothing here is a resolver. There is no caching, no network, no transport security, no query minimisation, and no attempt at the operational hardening a real validator needs.
 
+A validating resolver must keep track of whether it authenticated cached records. Data retained for troubleshooting with checking disabled needs separate handling. To answer a later query that requires validation, obtain and validate the relevant records before treating them as authenticated. [Zhang et al., USENIX Security 2025](https://www.usenix.org/conference/usenixsecurity25/presentation/zhang-shuhan) · [RFC 4035 §4.5](https://www.rfc-editor.org/rfc/rfc4035.html#section-4.5)
+
 **Prior art and correct citations.** Three of the citations most often attached to this subject are wrong, and this lab names them rather than repeating them:
 
 - **RFC 8901 is not a reference for enumeration defences.** It specifies multi-signer DNSSEC models — running one zone across several DNS providers — and touches enumeration only in two passing sentences that point elsewhere for the definitions. The correct anchors are **RFC 5155** (NSEC3, normative; §12.1.1 is its own account of dictionary attacks), **RFC 4470** (minimally covering NSEC and on-line signing, Standards Track, April 2006), **RFC 7129** (authenticated denial of existence; Informational, Independent Submission, February 2014 — its Appendix B is where "NSEC3 white lies" is defined) and **RFC 9276** (BCP 236, August 2022, the NSEC3 parameter guidance).

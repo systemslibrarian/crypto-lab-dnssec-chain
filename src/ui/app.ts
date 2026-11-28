@@ -93,6 +93,11 @@ function scopeNote(): HTMLElement {
       'Encrypted ClientHello publishes its configuration in a DNS HTTPS or SVCB record, so it is often assumed to be built on this chain. It is not. RFC 9849 section 10.2 specifies that ECH "supports delivery of configurations through the DNS using SVCB or HTTPS records without requiring any verifiable authenticity or provenance information", and names DNSSEC and encrypted DNS transport as two separate defences against DNS tampering — ECH gets its authenticity from the TLS certificate for the configuration\u2019s public name. DNSSEC is an available protection for the ECHConfig, not the source of its authenticity.',
     ]),
     el('p', {}, [
+      el('strong', { text: 'Caching in production. ' }),
+      'A validating resolver must keep track of whether it authenticated cached records. Data retained for troubleshooting with checking disabled needs separate handling. To answer a later query that requires validation, obtain and validate the relevant records before treating them as authenticated. ',
+      el('a', { href: 'https://www.usenix.org/conference/usenixsecurity25/presentation/zhang-shuhan', text: 'Resolver cache study (USENIX Security 2025)' }),
+    ]),
+    el('p', {}, [
       el('strong', { text: 'Out of scope. ' }),
       'No resolver, no caching, no network, no zone transfers, no DoH/DoT. Algorithms 8, 13 and 15 are implemented; every other real algorithm is reported as unsupported rather than as a forgery. The in-page hierarchy uses ',
       el('code', { text: 'example.' }),
