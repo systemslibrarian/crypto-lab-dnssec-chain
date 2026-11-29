@@ -173,6 +173,19 @@ export function checkDenial(
   response: ZoneResponse
 ): DenialProof | Nsec3Denial | null {
   if (response.denialKind === 'none') return null;
+  const carriesNsec = response.authority.some((record) => record.rrset.type === RR_TYPE.NSEC);
+  const carriesNsec3 = response.authority.some((record) => record.rrset.type === RR_TYPE.NSEC3);
+
+  // A zone and each denial response use exactly one authenticated-denial
+  // family. Silently selecting whichever family matches the local zone
+  // configuration would accept one proof while ignoring contradictory denial
+  // material from the other ordering. Reject the response instead.
+  if (
+    (zone.spec.denial.kind === 'nsec' && carriesNsec3) ||
+    (zone.spec.denial.kind === 'nsec3' && carriesNsec)
+  ) {
+    return null;
+  }
   const apex = zone.spec.apex;
   if (zone.spec.denial.kind === 'nsec') {
     const records = nsecRecordsIn(response.authority);

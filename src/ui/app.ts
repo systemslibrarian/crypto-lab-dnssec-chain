@@ -94,8 +94,14 @@ function scopeNote(): HTMLElement {
     ]),
     el('p', {}, [
       el('strong', { text: 'Caching in production. ' }),
-      'A validating resolver must keep track of whether it authenticated cached records. Data retained for troubleshooting with checking disabled needs separate handling. To answer a later query that requires validation, obtain and validate the relevant records before treating them as authenticated. ',
+      'A validating resolver must keep track of whether it authenticated cached records. Data retained for troubleshooting with checking disabled must be segregated or sharply time-limited and must not be reused to satisfy a later query that requires validation. Obtain and validate the relevant records before treating them as authenticated. ',
       el('a', { href: 'https://www.usenix.org/conference/usenixsecurity25/presentation/zhang-shuhan', text: 'Resolver cache study (USENIX Security 2025)' }),
+    ]),
+    el('p', { id: 'denial-mode-note' }, [
+      el('strong', { text: 'One denial mode at a time. ' }),
+      'The in-page signer selects NSEC or NSEC3 for a zone, never both, and the validator rejects a denial response that mixes the two proof families. A ',
+      el('a', { href: 'https://arxiv.org/abs/2512.11431', text: 'December 2025 v1 preprint' }),
+      ' reports a coexistence ambiguity in a symbolic model. Its idealized NSEC3 secrecy result does not model the offline dictionaries demonstrated here.',
     ]),
     el('p', {}, [
       el('strong', { text: 'Out of scope. ' }),

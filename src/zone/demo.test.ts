@@ -353,6 +353,39 @@ describe('denial of existence, in both flavours', () => {
     expect(proof?.proven).toBe(true);
   });
 
+  it('rejects a denial response that mixes NSEC and NSEC3 proof modes', async () => {
+    const qname = parseName('nothing-here.demo.example.');
+    const nsecZone = await buildDemoZone({ denial: { kind: 'nsec' } });
+    const nsec3Zone = await buildDemoZone({
+      denial: { kind: 'nsec3', params: RECOMMENDED_NSEC3 },
+    });
+    const nsecResponse = queryZone(nsecZone, qname, RR_TYPE.A);
+    const nsec3Response = queryZone(nsec3Zone, qname, RR_TYPE.A);
+
+    expect(checkDenial(nsecZone, nsecResponse)?.proven).toBe(true);
+    expect(checkDenial(nsec3Zone, nsec3Response)?.proven).toBe(true);
+
+    const nsec3Material = nsec3Response.authority.filter(
+      (record) => record.rrset.type === RR_TYPE.NSEC3
+    );
+    const nsecMaterial = nsecResponse.authority.filter(
+      (record) => record.rrset.type === RR_TYPE.NSEC
+    );
+
+    expect(
+      checkDenial(nsecZone, {
+        ...nsecResponse,
+        authority: [...nsecResponse.authority, ...nsec3Material],
+      })
+    ).toBeNull();
+    expect(
+      checkDenial(nsec3Zone, {
+        ...nsec3Response,
+        authority: [...nsec3Response.authority, ...nsecMaterial],
+      })
+    ).toBeNull();
+  });
+
   it('rejects an NSEC3 proof whose parameters do not match the zone’s', async () => {
     const zone = await buildDemoZone({ denial: { kind: 'nsec3', params: RECOMMENDED_NSEC3 } });
     const records = zone.denialRecords

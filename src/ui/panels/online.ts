@@ -144,6 +144,18 @@ export function renderOnlinePanel(host: HTMLElement): void {
       ]),
     ]),
 
+    el('div', { class: 'callout callout-note', id: 'nsec5-note' }, [
+      el('p', {}, [
+        el('strong', { text: 'Research alternative: NSEC5. ' }),
+        'The NSEC5 lower bound says that sound authenticated denial plus resistance to offline enumeration requires an online public-key operation — not necessarily the zone-signing key. Proposed NSEC5 keeps a separate online VRF key, so compromise of that key loses enumeration privacy without granting authority to forge zone contents. NSEC5 remains a research proposal, not a deployed DNSSEC standard, and this lab does not implement it. ',
+        el('a', { href: 'https://eprint.iacr.org/2014/582', text: 'NSEC5 paper' }),
+      ]),
+      el('p', {}, [
+        'A 2017 Knot DNS/Unbound prototype reported 827-byte average ECC NSEC5 NXDOMAIN responses and almost 64,000 purely negative queries per second on its 24-thread, 40-vCPU experimental server. Those are dated setup-specific measurements, not a current deployment benchmark. ',
+        el('a', { href: 'https://eprint.iacr.org/2017/099', text: 'Prototype paper' }),
+      ]),
+    ]),
+
     disclosure(
       'Citations, and one that is commonly wrong',
       list('ul', 'check-list', 'References for online denial', [

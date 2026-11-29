@@ -592,6 +592,25 @@ test('the separate dated root rollover validates with KSK-2024', async ({ page }
 test('signed answers and denial privacy have explicit limits', async ({ page }) => {
   await page.goto('./');
   await expect(page.getByText(/DNSSEC authenticates signed record sets/)).toContainText('the destination address is still unauthenticated');
+  await expect(page.getByText(/DNSSEC authenticates signed record sets/)).toContainText('chain from a configured trust anchor');
+  const scope = page.locator('.scope-note');
+  await expect(scope).toContainText('must be segregated or sharply time-limited');
+  await expect(scope).toContainText('must not be reused to satisfy a later query that requires validation');
+  await expect(scope.locator('#denial-mode-note')).toContainText('rejects a denial response that mixes the two proof families');
+  await expect(scope.locator('#denial-mode-note')).toContainText('December 2025 v1 preprint');
+  await expect(scope.locator('#denial-mode-note')).toContainText('symbolic model');
+  await expect(scope.locator('#denial-mode-note a')).toHaveAttribute('href', 'https://arxiv.org/abs/2512.11431');
+  await page.getByRole('tab', { name: 'NSEC3 guessing' }).click();
+  await expect(page.locator('#panel-nsec3')).toContainText('not a complete fix for enumeration');
   await page.getByRole('tab', { name: 'Denial on demand' }).click();
   await expect(page.getByText(/A minimally covering denial/)).toContainText('Direct queries can still confirm guessed names');
+  const nsec5 = page.locator('#nsec5-note');
+  await expect(nsec5).toContainText('separate online VRF key');
+  await expect(nsec5).toContainText('not a deployed DNSSEC standard');
+  await expect(nsec5).toContainText('827-byte average');
+  await expect(nsec5).toContainText('almost 64,000 purely negative queries per second');
+  await expect(nsec5).toContainText('24-thread, 40-vCPU experimental server');
+  await expect(nsec5).toContainText('not a current deployment benchmark');
+  await expect(nsec5.locator('a[href="https://eprint.iacr.org/2014/582"]')).toHaveCount(1);
+  await expect(nsec5.locator('a[href="https://eprint.iacr.org/2017/099"]')).toHaveCount(1);
 });
