@@ -96,7 +96,7 @@ The failure modes this lab reproduces, and what each one actually is in the wild
 
 | Failure | What happened | Real-world cause |
 | --- | --- | --- |
-| `DS_MISMATCH` | The parent's fingerprint does not hash to the key the child served | A key was rolled and the DS at the registrar was not updated. The most common way a real domain goes dark. |
+| `DS_MISMATCH` | The digest computed from the child zone name and DNSKEY record data does not match the parent’s DS. At the root, the comparison is against a configured trust anchor. | A key was rolled and the DS at the registrar was not updated. |
 | `RRSIG_EXPIRED` | The signature's expiration is behind the validator's clock | A re-signing job stopped running, or a zone was frozen. Nothing is wrong with the maths. |
 | `RRSIG_NOT_YET_VALID` | The inception is ahead of the validator's clock | Usually the *validator's* clock, not the zone's. A device with no working time source cannot validate DNSSEC at all. |
 | `KEYTAG_MISMATCH` | No key in the zone claims to be the signer | A DS pointing at a removed key, or a resolver holding a cached DS from before a KSK roll. |

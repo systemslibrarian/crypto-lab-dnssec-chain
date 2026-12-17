@@ -1,3 +1,4 @@
+import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 
 /**
@@ -118,6 +119,7 @@ test('unguessable names are recovered by the walk exactly as completely', async 
 // ── Cross-check: the computed digest against IANA's published one ──────────
 
 test('the digest the page computes equals the digest IANA publishes', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 900 });
   await boot(page);
   // Surface one: the trust-anchor table, rendered from the transcribed
   // root-anchors.xml.
@@ -134,16 +136,29 @@ test('the digest the page computes equals the digest IANA publishes', async ({ p
     .first()
     .click();
   const rootLink = page.locator('#panel-chain .link').first();
+  await expect(rootLink).toContainText('matches a configured root anchor');
+  await expect(rootLink).toContainText('Configured root trust anchor');
+  await expect(rootLink).not.toContainText('Published by the parent');
+  await expect(rootLink).not.toContainText('vouched for by the parent');
   const rows = await rootLink.locator('.cmp-row .cmp-hex').allTextContents();
   expect(rows).toHaveLength(2);
   const computed = rows[0]?.trim().toUpperCase() ?? '';
-  const parentPublished = rows[1]?.trim().toUpperCase() ?? '';
+  const configuredAnchor = rows[1]?.trim().toUpperCase() ?? '';
 
   // The two sides of the comparison agree with each other...
-  expect(computed).toBe(parentPublished);
+  expect(computed).toBe(configuredAnchor);
   // ...and with the anchor table, which was rendered from a different source.
   expect(publishedDigests).toContain(computed);
   await expect(rootLink.locator('.cmp-equal')).toHaveCount(1);
+
+  const childLink = page.locator('#panel-chain .link').nth(1);
+  await childLink.locator('.disclose-summary', { hasText: 'digest that was compared' }).click();
+  await expect(childLink).toContainText('vouched for by the parent');
+  await expect(childLink).toContainText('Published by the parent');
+  await expect(childLink).not.toContainText('Configured root trust anchor');
+  const scan = await new AxeBuilder({ page }).include('#chain-out')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+  expect(scan.violations).toEqual([]);
 });
 
 // ── Parts sum to whole: the signed octets ──────────────────────────────────

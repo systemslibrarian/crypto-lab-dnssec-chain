@@ -9,6 +9,7 @@
  */
 
 import { presentName } from '../dns/name.ts';
+import { compareBytes } from '../dns/codec.ts';
 import { algorithmName } from '../dns/types.ts';
 import type { ChainLink, ChainResult } from '../dnssec/chain.ts';
 import { FAILURES, STATUS, type FailureCode, type SecurityStatus } from '../dnssec/failures.ts';
@@ -26,6 +27,9 @@ function keySummary(link: ChainLink): HTMLElement {
   if (link.keys.length === 0) {
     return el('p', { class: 'prose', text: 'This zone publishes no keys — it is not signed.' });
   }
+  const trustLabel = link.zone.length === 0
+    ? ' · matches a configured root anchor'
+    : ' · vouched for by the parent';
   return list(
     'ul',
     'chips',
@@ -33,7 +37,7 @@ function keySummary(link: ChainLink): HTMLElement {
     link.keys.map((key) =>
       el('li', { class: 'chip', role: 'listitem' }, [
         `${key.isSep ? 'KSK' : 'ZSK'} tag ${key.tag} · ${algorithmName(key.algorithm)}` +
-          (link.vouchedKey && link.vouchedKey.tag === key.tag ? ' · vouched for by the parent' : ''),
+          (link.vouchedKey && compareBytes(link.vouchedKey.rdata, key.rdata) === 0 ? trustLabel : ''),
       ])
     ),
     'This zone publishes no keys.'
@@ -43,17 +47,22 @@ function keySummary(link: ChainLink): HTMLElement {
 function digestDisclosure(link: ChainLink): HTMLElement | null {
   const match = link.dsMatches.find((m) => m.preimage && m.computedDigest);
   if (!match || !match.preimage || !match.computedDigest) return null;
+  const isRoot = link.zone.length === 0;
+  const comparison = isRoot ? 'Configured root trust anchor' : 'Published by the parent';
   return disclosure(
     'Show the digest that was compared',
     el('p', {
       class: 'prose',
       text:
-        `The parent published a fingerprint of the child's key. The child served a key. Hashing ${presentName(link.zone)} together with that key's RDATA — ${match.preimage.length} octets in total — has to reproduce the parent's value exactly.`,
+        `Hashing the canonical owner name ${presentName(link.zone)} followed by the DNSKEY record data uses ${match.preimage.length} octets. ` +
+        (isRoot
+          ? 'The computed digest is compared with the configured root trust anchor.'
+          : 'The computed digest is compared with the DS digest published by the parent.'),
     }),
     compareBytesPanel(
-      'Computed from the child’s key',
+      isRoot ? 'Computed from the root’s key' : 'Computed from the child’s key',
       match.computedDigest,
-      'Published by the parent',
+      comparison,
       match.ds.digest
     )
   );

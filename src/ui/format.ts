@@ -66,8 +66,8 @@ export function compareBytesPanel(
     el('p', { class: 'cmp-verdict' }, [
       el('span', { class: 'cmp-glyph', 'aria-hidden': 'true', text: equal ? '✓' : '✗' }),
       equal
-        ? 'Byte for byte identical — the parent is vouching for this exact key.'
-        : `They differ from nibble ${firstDiff + 1} onward, so the parent is not vouching for this key.`,
+        ? 'The two digests match byte for byte.'
+        : `The first differing hexadecimal digit is at position ${firstDiff + 1}.`,
     ]),
   ]);
 }

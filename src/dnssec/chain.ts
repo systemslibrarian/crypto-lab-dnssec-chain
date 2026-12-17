@@ -8,7 +8,7 @@
  *   1. the zone's own DNSKEY RRset must verify under a key the PARENT vouched
  *      for (or, at the root, under the trust anchor);
  *   2. the child's DS RRset, published at the parent, must verify under the
- *      parent's keys and must hash to one of the child's keys.
+ *      parent's keys and contain a digest that matches a child DNSKEY.
  *
  * The chain is therefore a sequence of local checks, not a global one, and
  * that is why each link is reported separately here. "The signature is valid"
@@ -246,7 +246,7 @@ async function validateLink(
         fail(
           'anchor',
           'Trust anchor',
-          `none of the ${input.anchors.length} configured root anchors hashes to a key the root published`,
+          `no published root DNSKEY matched any of the ${input.anchors.length} configured trust anchors`,
           matched?.failure ?? 'DS_MISMATCH'
         )
       );
@@ -469,7 +469,9 @@ async function validateLink(
     pass(
       'binding',
       'Vouched key signed the set',
-      `the key that signed this zone's DNSKEY RRset is byte-for-byte the key the parent vouched for (tag ${signer.tag}), so trust carries across the cut`
+      isRoot
+        ? `the DNSKEY RRset signature verifies under the exact root key that matched a configured trust anchor (tag ${signer.tag})`
+        : `the key that signed this zone's DNSKEY RRset is byte-for-byte the key the parent vouched for (tag ${signer.tag}), so trust carries across the cut`
     )
   );
 

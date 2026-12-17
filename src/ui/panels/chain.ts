@@ -94,12 +94,12 @@ export function renderChainPanel(host: HTMLElement): void {
     el('p', {
       class: 'lede',
       text:
-        'Root zone to .com to cloudflare.com, captured with dig and committed to this repository. Each link is checked on its own: the parent’s fingerprint has to hash to the child’s key, and the child’s key set has to carry a valid signature by that same key.',
+        'Root zone to .com to cloudflare.com, captured with dig and committed to this repository. For each delegation, the validator hashes the child zone name and DNSKEY record data and compares the digest with the authenticated DS record from the parent. The matching child key must also verify the signature on the child’s DNSKEY set.',
     }),
 
     el('h3', { text: 'Where trust starts' }),
     para(
-      'One layer of this system is not learned from the network at all: the root key-signing keys. IANA publishes their fingerprints, resolvers compile them in, and every other key in the DNS is derived from there. More than one is configured at a time so a rollover has an overlap — the retiring anchor and its successor are both trusted until the old one is withdrawn. These are the current ones, transcribed from data.iana.org:'
+      'Validation starts with a configured trust anchor. This lab hashes the root DNSKEYs from the capture and compares their digests with IANA’s configured root fingerprints. Each child zone has its own keys, which the validator authenticates through the parent’s signed DS records. During rollout, the retiring anchor and its successor can overlap. These anchors are transcribed from data.iana.org:'
     ),
     el('table', { class: 'data' }, [
       el('thead', {}, [
