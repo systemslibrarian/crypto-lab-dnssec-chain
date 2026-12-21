@@ -1,0 +1,42 @@
+{
+  "checkedUtc": "2026-12-21T12:17:22.739519+00:00",
+  "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
+  "records": [
+    {
+      "doi": "10.17487/RFC4034",
+      "crossrefDoi": "10.17487/rfc4034",
+      "title": "Resource Records for the DNS Security Extensions",
+      "authors": [
+        "R. Arends",
+        "R. Austein",
+        "M. Larson",
+        "D. Massey",
+        "S. Rose"
+      ],
+      "year": 2005,
+      "publisher": "RFC Editor",
+      "officialSource": "https://www.rfc-editor.org/info/rfc4034",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC4034",
+      "catalogId": null,
+      "catalogStatus": "Unresolved after bounded exact-DOI and title searches; no catalog identity assigned."
+    },
+    {
+      "doi": "10.17487/RFC4035",
+      "crossrefDoi": "10.17487/rfc4035",
+      "title": "Protocol Modifications for the DNS Security Extensions",
+      "authors": [
+        "R. Arends",
+        "R. Austein",
+        "M. Larson",
+        "D. Massey",
+        "S. Rose"
+      ],
+      "year": 2005,
+      "publisher": "RFC Editor",
+      "officialSource": "https://www.rfc-editor.org/info/rfc4035",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC4035",
+      "catalogId": null,
+      "catalogStatus": "Unresolved after bounded exact-DOI and title searches; no catalog identity assigned."
+    }
+  ]
+}

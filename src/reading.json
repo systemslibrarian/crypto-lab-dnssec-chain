@@ -1,0 +1,18 @@
+[
+  {
+    "citation": "R. Arends, R. Austein, M. Larson, D. Massey, S. Rose. Resource Records for the DNS Security Extensions. RFC 4034, 2005.",
+    "doi": "10.17487/RFC4034",
+    "catalogId": null,
+    "checkedUtc": "2026-12-21",
+    "label": "DNSSEC resource records",
+    "note": "Wire-format definitions for DNSKEY, RRSIG, DS and authenticated denial records."
+  },
+  {
+    "citation": "R. Arends, R. Austein, M. Larson, D. Massey, S. Rose. Protocol Modifications for the DNS Security Extensions. RFC 4035, 2005.",
+    "doi": "10.17487/RFC4035",
+    "catalogId": null,
+    "checkedUtc": "2026-12-21",
+    "label": "DNSSEC validation protocol",
+    "note": "Protocol reference for DNSSEC signing, validation and resolver processing."
+  }
+]

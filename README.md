@@ -200,3 +200,14 @@ Signing the in-page hierarchy takes roughly 100–300 ms — three zones, around
 *One of the browser demos in the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
 
 *"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
+
+## Further reading
+
+<!-- BEGIN GENERATED FURTHER READING -->
+
+- **DNSSEC resource records.** R. Arends, R. Austein, M. Larson, D. Massey, S. Rose. Resource Records for the DNS Security Extensions. RFC 4034, 2005. [doi:10.17487/RFC4034](https://doi.org/10.17487/RFC4034). Wire-format definitions for DNSKEY, RRSIG, DS and authenticated denial records.
+- **DNSSEC validation protocol.** R. Arends, R. Austein, M. Larson, D. Massey, S. Rose. Protocol Modifications for the DNS Security Extensions. RFC 4035, 2005. [doi:10.17487/RFC4035](https://doi.org/10.17487/RFC4035). Protocol reference for DNSSEC signing, validation and resolver processing.
+
+<!-- END GENERATED FURTHER READING -->
+
+The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.

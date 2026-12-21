@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && tsc --noEmit -p e2e/tsconfig.json && vite build",
+    "build": "npm run reading:check && tsc --noEmit && tsc --noEmit -p e2e/tsconfig.json && vite build",
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
@@ -13,7 +13,9 @@
     "test:claims": "playwright test --project=claims",
     "test:e2e:all": "playwright test",
     "capture": "bash scripts/capture-chain.sh",
-    "typecheck": "tsc --noEmit && tsc --noEmit -p e2e/tsconfig.json"
+    "typecheck": "tsc --noEmit && tsc --noEmit -p e2e/tsconfig.json",
+    "reading:write": "node scripts/reading-sync.mjs write",
+    "reading:check": "node scripts/reading-sync.mjs check"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
