@@ -13,7 +13,7 @@ import {
  * WCAG A/AA regression gate.
  *
  * The lab is driven along everything it teaches: the arrival state, where the
- * pinned root-to-Cloudflare chain has already validated and the other six
+ * pinned root-to-Cloudflare chain has already validated and the other seven
  * tabpanels are hidden and UNRENDERED; the shared skip link focused; the
  * validation clock moved past every expiration and back before every
  * inception; the DS-digest and signed-octet disclosures opened through their
@@ -25,7 +25,8 @@ import {
  * again on high-entropy ones, and a forged denial rejected; the NSEC3
  * dictionary run on both label sets, at 150 iterations and with a salt; the
  * captured black lie and the pre-computed chain beside it; every rollover
- * stage and the cached-DS outage; three hover states; two focus rings; and
+ * stage and the cached-DS outage; three hover states; two focus rings; the
+ * Python Challenge as it opens, after ten won games and after an error; and
  * finally the first tab again with every other panel rendered but hidden.
  * Every one of those states is scanned, at desktop and phone width.
  *

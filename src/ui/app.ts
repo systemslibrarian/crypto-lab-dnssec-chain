@@ -2,7 +2,7 @@
  * The page shell: hero, plain-language intro, honest scoping, and the tabs.
  *
  * Panels render LAZILY on first activation and are `hidden` until then, so
- * what a reader arrives at is one panel, not seven. That is also what makes
+ * what a reader arrives at is one panel, not eight. That is also what makes
  * the accessibility gate meaningful: it has to drive the real controls to
  * reach a panel, exactly as a reader does, instead of stripping `hidden` and
  * scanning a rendering nobody ever sees.
@@ -16,6 +16,7 @@ import { renderWalkPanel } from './panels/walk.ts';
 import { renderNsec3Panel } from './panels/nsec3.ts';
 import { renderOnlinePanel } from './panels/online.ts';
 import { renderRolloverPanel } from './panels/rollover.ts';
+import { mountDnssecChainChallenge } from '../student-challenge.ts';
 
 interface TabSpec {
   readonly id: string;
@@ -31,7 +32,25 @@ const TABS: readonly TabSpec[] = [
   { id: 'nsec3', label: 'NSEC3 guessing', render: renderNsec3Panel },
   { id: 'online', label: 'Denial on demand', render: renderOnlinePanel },
   { id: 'rollover', label: 'Key rollover', render: renderRolloverPanel },
+  { id: 'challenge', label: 'Challenge', render: renderChallengePanel },
 ];
+const CHALLENGE = TABS.length - 1;
+
+/** Mounted once, like every panel, so a student's program survives a change of tab. */
+function renderChallengePanel(host: HTMLElement): void {
+  const panel = el('div', { id: 'challenge' });
+  host.append(panel);
+  mountDnssecChainChallenge(panel);
+}
+
+/** Addresses that open the Challenge. The last two are names that earlier catalog links used. */
+function isChallengeLink(hash: string): boolean {
+  return hash.startsWith('#share=') || ['#challenge', '#student-adversary', '#attack-challenge'].includes(hash);
+}
+
+function setHash(hash: string): void {
+  history.replaceState(null, '', `${location.pathname}${location.search}${hash}`);
+}
 
 function hero(): HTMLElement {
   return el('div', { class: 'cl-hero' }, [
@@ -52,6 +71,13 @@ function hero(): HTMLElement {
           'DNS decides where your traffic goes before any certificate is checked. DNSSEC is the second trust hierarchy that answers for it — and the proofs it uses to say “no” were what let anyone read a private zone out of a public nameserver.',
       }),
     ]),
+  ]);
+}
+
+/** The link that opens the Challenge, the last tab. */
+function challengeCallout(): HTMLElement {
+  return el('aside', { class: 'challenge-callout', 'aria-label': 'Student challenge' }, [
+    el('a', { href: '#challenge', text: '🎯 Challenge — write your own attack in Python and measure it →' }),
   ]);
 }
 
@@ -139,6 +165,21 @@ export function mount(root: HTMLElement): void {
     });
   };
 
+  /** A tab opened by hand. The address names the Challenge only while its tab is open. */
+  const choose = (index: number, focus = false): void => {
+    activate(index, focus);
+    if ((index === CHALLENGE) !== isChallengeLink(location.hash)) setHash(index === CHALLENGE ? '#challenge' : '');
+  };
+
+  /** Opens the Challenge when the address asks for it. */
+  const followLink = (): boolean => {
+    if (!isChallengeLink(location.hash)) return false;
+    if (!location.hash.startsWith('#share=')) setHash('#challenge');
+    activate(CHALLENGE);
+    document.getElementById('challenge')?.scrollIntoView({ block: 'start' });
+    return true;
+  };
+
   TABS.forEach((tab, index) => {
     const button = el('button', {
       type: 'button',
@@ -149,10 +190,10 @@ export function mount(root: HTMLElement): void {
       'aria-selected': index === 0 ? 'true' : 'false',
       tabindex: index === 0 ? '0' : '-1',
     }, [
-      el('span', { class: 'tab-index', 'aria-hidden': 'true', text: `${index + 1}` }),
+      index === CHALLENGE ? null : el('span', { class: 'tab-index', 'aria-hidden': 'true', text: `${index + 1}` }),
       tab.label,
     ]);
-    button.addEventListener('click', () => activate(index));
+    button.addEventListener('click', () => choose(index));
     button.addEventListener('keydown', (event) => {
       const keys: Record<string, number> = {
         ArrowRight: (index + 1) % TABS.length,
@@ -163,7 +204,7 @@ export function mount(root: HTMLElement): void {
       const next = keys[event.key];
       if (next === undefined) return;
       event.preventDefault();
-      activate(next, true);
+      choose(next, true);
     });
     tablist.append(button);
 
@@ -184,8 +225,12 @@ export function mount(root: HTMLElement): void {
   ]);
 
   main.append(intro(), tabs, scopeNote());
-  root.append(hero(), main, footer());
-  activate(0);
+  root.append(hero(), challengeCallout(), main, footer());
+  if (!followLink()) activate(0);
+  window.addEventListener('hashchange', () => {
+    // The browser looked for the panel before its tab was open, so the keyboard is moved here.
+    if (followLink()) panels[CHALLENGE]?.focus({ preventScroll: true });
+  });
 }
 
 function footer(): HTMLElement {

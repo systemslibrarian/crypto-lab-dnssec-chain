@@ -2,10 +2,12 @@ import { defineConfig, devices } from '@playwright/test';
 
 /**
  * E2E runs against the PRODUCTION build served by `vite preview`, so what
- * passes here is what ships. Two suites:
+ * passes here is what ships. Three suites:
  *   - a11y.spec.ts   — the axe WCAG A/AA gate, Chromium only.
  *   - claims.spec.ts — the page tells the truth: every number on screen is
  *     cross-checked or independently re-derived.
+ *   - challenge.spec.ts — the Python Challenge: the solution wins, the starter
+ *     and the control do not, and every rule of the game is enforced.
  *
  * Port 4689 is unique to this lab across the fleet (never the Vite default
  * 4173 — with 170+ labs side by side a shared port means `reuseExistingServer`
@@ -24,7 +26,7 @@ export default defineConfig({
   },
   projects: [
     { name: 'a11y', testMatch: /a11y\.spec\.ts/, use: { ...devices['Desktop Chrome'] } },
-    { name: 'claims', testMatch: /claims\.spec\.ts/, use: { ...devices['Desktop Chrome'] } },
+    { name: 'claims', testMatch: /(claims|challenge)\.spec\.ts/, use: { ...devices['Desktop Chrome'] } },
   ],
   webServer: {
     // Build before serving: `vite preview` only serves whatever is already in

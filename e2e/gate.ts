@@ -39,7 +39,7 @@ export const REFLOW = { width: 280, height: 800 };
  *
  *  2. IT FORCED EVERY PANEL VISIBLE FROM SCRIPT. The old drive stripped every
  *     `[hidden]` attribute and set every `<details>.open` by JS before its only
- *     scan. Stripping `hidden` puts all seven tabpanels on screen AT ONCE — a
+ *     scan. Stripping `hidden` puts all eight tabpanels on screen AT ONCE — a
  *     rendering no reader can reach and axe then scans instead of the real one
  *     — and script-opening the disclosures means the SHUT state, which is what
  *     every reader arrives at, was never scanned at all. This gate switches
@@ -166,7 +166,7 @@ async function expectNotBlank(page: Page, label: string): Promise<void> {
 
 /**
  * Uncaught page errors and console errors, collected from the moment the page
- * is created. Six of the seven panels render synchronously at first activation
+ * is created. Seven of the eight panels render synchronously at first activation
  * and every one of them then does real cryptography, so a renderer or a
  * verifier that throws leaves that tabpanel EMPTY — and an empty region is
  * exactly what a scan reports as perfectly accessible. Attach before `boot`,
@@ -271,7 +271,9 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
   // into a named failure naming the locator.
   page.setDefaultTimeout(20_000);
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.addInitScript((t) => localStorage.setItem('theme', t), theme);
+  // Init scripts run in every frame. The Challenge runs student code in a sandboxed frame that has
+  // no storage on purpose, so only the page itself is given the theme.
+  await page.addInitScript((t) => { if (window === window.top) localStorage.setItem('theme', t); }, theme);
   /* Not page.goto: a suite that navigates and starts asserting cannot
    * tell this lab's server from anyone else's. See e2e/identity.ts. */
   await assertThisLab(page, '.');
@@ -286,7 +288,7 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
   // ── The page really rendered ────────────────────────────────────────────
   await expect(page.locator('main')).toHaveCount(1);
   await expect(page.locator('h1')).toHaveCount(1);
-  await expect(page.locator('.tab-btn')).toHaveCount(7);
+  await expect(page.locator('.tab-btn')).toHaveCount(8);
 
   // The shared skip link points at an id that exists. axe's skip-link rule is
   // best-practice, not WCAG-tagged, so `withTags` never runs it — a skip link
@@ -308,13 +310,13 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
   // ── The arrival state: the chain panel active and ALREADY VALIDATED ─────
   // `renderChainPanel` validates the pinned root-to-Cloudflare capture at
   // mount, so first paint includes three links, their checklists and a verdict.
-  // The other six panels are lazily rendered: hidden AND EMPTY until their tab
+  // The other seven panels are lazily rendered: hidden AND EMPTY until their tab
   // is first activated — asserted, because "empty" is this lab's tell that a
   // renderer threw (see `watchPageErrors`).
   await expect(page.locator('#chain-out')).toHaveAttribute('data-status', 'SECURE');
   await expect(page.locator('#panel-chain .link')).toHaveCount(4); // three zones + the answer
   await expect(page.locator('#panel-chain .check')).not.toHaveCount(0);
-  for (const id of ['break', 'insecure', 'walk', 'nsec3', 'online', 'rollover']) {
+  for (const id of ['break', 'insecure', 'walk', 'nsec3', 'online', 'rollover', 'challenge']) {
     await expect(page.locator(`#panel-${id}`)).toBeHidden();
     await expect(page.locator(`#panel-${id}`)).toBeEmpty();
   }
@@ -742,10 +744,10 @@ async function settled(page: Page, selector: string, attribute: string): Promise
  *
  *  - THE ARRIVAL STATE IS SCANNED FIRST, exactly as a reader gets it: the
  *    chain panel active and already validated against the pinned capture, the
- *    other six tabpanels hidden and UNRENDERED, every disclosure shut.
+ *    other seven tabpanels hidden and UNRENDERED, every disclosure shut.
  *
  *  - EVERY PANEL IS RENDERED LAZILY, so a tab that is never clicked is a panel
- *    that is never in the DOM at all. Each of the seven is activated through
+ *    that is never in the DOM at all. Each of the eight is activated through
  *    its real tab button and then driven through its own states.
  *
  *  - EVERY FAILURE STATE. Eight of the nine breaks on the second tab paint a
@@ -766,7 +768,7 @@ async function settled(page: Page, selector: string, attribute: string): Promise
 export async function driveAllStates(page: Page, theme: string): Promise<void> {
   const scanAt = (s: string): Promise<void> => scan(page, `${theme} / ${s}`);
 
-  await scanAt('arrival: the pinned chain validated, six panels unrendered, disclosures shut');
+  await scanAt('arrival: the pinned chain validated, seven panels unrendered, disclosures shut');
 
   // ── The shared skip link, focused ───────────────────────────────────────
   await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur?.());
@@ -1007,6 +1009,22 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
 
   await page.locator('#panel-rollover .disclose-summary').first().focus();
   await scanAt('a disclosure summary focused');
+
+  // ── The Python Challenge: a finished run and a stopped run ──────────────
+  await openTab(page, /Challenge/, '#panel-challenge');
+  await scanAt('Challenge: the panel as it opens, before Python is loaded');
+
+  for (const summary of await page.locator('#challenge summary:visible').all()) await summary.click();
+  await page.locator('#student-load-worked').click();
+  await page.locator('#student-run').click();
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'complete', { timeout: 120_000 });
+  await expect(page.locator('#student-wins')).toHaveText('10');
+  await scanAt('Challenge: ten games won, with every disclosure open');
+
+  await page.locator('#student-code').fill('def recover(oracle) -> bytes:\n    raise RuntimeError("stopped on purpose")\n');
+  await page.locator('#student-run').click();
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'error', { timeout: 120_000 });
+  await scanAt('Challenge: a run stopped by an error in the program');
 
   // ── Narrow-width regression: every panel rendered at once ───────────────
   // Only reached because every tab above has now been activated, so the whole

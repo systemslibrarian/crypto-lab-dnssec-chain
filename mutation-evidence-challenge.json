@@ -1,0 +1,298 @@
+{
+  "recordedAt": "2026-12-22T01:58:32.255Z",
+  "testFile": "src/challenge/nsec3-guessing.test.ts",
+  "sourceSha256": "dd6077f24008faacea0536e7407e66b26e1ab262c2c7a156d4d8882423b8d09a",
+  "baselineArtifactSha256": "6714121d67dfddcd5570b0fb59651f18a5664b5580b911804a890551a719c062",
+  "restoredArtifactSha256": "6714121d67dfddcd5570b0fb59651f18a5664b5580b911804a890551a719c062",
+  "mutations": [
+    {
+      "name": "names outside the zone are dropped from the win",
+      "file": "src/challenge/nsec3-guessing.ts",
+      "artifactSha256": "877be0358d954f8a53e2361b9115ad72f4d1028c1f0ef99b92a392d6ca0fab47",
+      "failedTest": "needs names from the zone, names from the list and no missing name, each on its own"
+    },
+    {
+      "name": "the candidate list is dropped from the win",
+      "file": "src/challenge/nsec3-guessing.ts",
+      "artifactSha256": "2c926f895dd5ad9ea08a2f3959d2fbcbc90e325e074454437380f56dfad94b04",
+      "failedTest": "needs names from the zone, names from the list and no missing name, each on its own"
+    },
+    {
+      "name": "missing names are dropped from the win",
+      "file": "src/challenge/nsec3-guessing.ts",
+      "artifactSha256": "57390da9ac7d2af351646ee5e059528ccfe99b93cf6ae6c1ea88551a2f19d9c9",
+      "failedTest": "needs names from the zone, names from the list and no missing name, each on its own"
+    },
+    {
+      "name": "every name counts as confirmed by the zone",
+      "file": "src/challenge/nsec3-guessing.ts",
+      "artifactSha256": "109b1ec7b2c39a96c2b96e46662ae72a8438c08d5a935631dcdc3e37b403fa21",
+      "failedTest": "needs names from the zone, names from the list and no missing name, each on its own"
+    },
+    {
+      "name": "one wrong name is allowed",
+      "file": "src/challenge/nsec3-guessing.ts",
+      "artifactSha256": "17bff07bcc6531e25f9b26c475b95850eecb88457a67bb5cd938973b04d12647",
+      "failedTest": "needs names from the zone, names from the list and no missing name, each on its own"
+    },
+    {
+      "name": "one name from outside the list is allowed",
+      "file": "src/challenge/nsec3-guessing.ts",
+      "artifactSha256": "56869c0fff1871bd7de1bc14a4ebeaca848a3804918f7d5b694f444fab13a2a3",
+      "failedTest": "needs names from the zone, names from the list and no missing name, each on its own"
+    },
+    {
+      "name": "one missing name is allowed",
+      "file": "src/challenge/nsec3-guessing.ts",
+      "artifactSha256": "31cd8794eec722caa0e4c08425d53f385716d66c156ceaf8097419a6b799667c",
+      "failedTest": "needs names from the zone, names from the list and no missing name, each on its own"
+    },
+    {
+      "name": "the judge uses only a part of the candidate list",
+      "file": "src/challenge/nsec3-guessing.ts",
+      "artifactSha256": "9480e13cdf0be62b1b5bdf4f918830f837b33a4b07c3c10bd7b3f7b5ba72164e",
+      "failedTest": "is won by comparing hashes in fresh games and never by unchecked candidates"
+    },
+    {
+      "name": "fewer names from the list",
+      "file": "src/challenge/nsec3-guessing.ts",
+      "artifactSha256": "cbbf43a73810748b407702d41f9d02288cbd527ab87079203a584889090b8165",
+      "failedTest": "pins the numbers of the game and every value that info() gives"
+    },
+    {
+      "name": "fewer random names",
+      "file": "src/challenge/nsec3-guessing.ts",
+      "artifactSha256": "061a8bdec345590f0b3c3aa1bac09a0cea50169bcda37a6faf54a59c80f3fbc7",
+      "failedTest": "pins the numbers of the game and every value that info() gives"
+    },
+    {
+      "name": "shorter random names",
+      "file": "src/challenge/nsec3-guessing.ts",
+      "artifactSha256": "f0bccdca6de1110e5e3009444833e476b0f6809e544a31487f577f0fd70981ec",
+      "failedTest": "pins the numbers of the game and every value that info() gives"
+    },
+    {
+      "name": "a shorter salt",
+      "file": "src/challenge/nsec3-guessing.ts",
+      "artifactSha256": "9ec781d4687f442707640b8e215588bb8a71dff6fcb01e2b8cadd2f4060e2247",
+      "failedTest": "pins the numbers of the game and every value that info() gives"
+    },
+    {
+      "name": "a game without extra iterations is possible",
+      "file": "src/challenge/nsec3-guessing.ts",
+      "artifactSha256": "d3082a5de731c0735ba6495913a249ff6de7886d3dbb48f12d704ba62aed1d49",
+      "failedTest": "pins the numbers of the game and every value that info() gives"
+    },
+    {
+      "name": "fewer extra iterations than the page says",
+      "file": "src/challenge/nsec3-guessing.ts",
+      "artifactSha256": "f8048f36401cee69581569194cee8c8ebf6de04766bdcb5a9decc851515255e0",
+      "failedTest": "pins the numbers of the game and every value that info() gives"
+    },
+    {
+      "name": "more free calls than the page says",
+      "file": "src/challenge/nsec3-guessing.ts",
+      "artifactSha256": "48c6bed7d635ce1b923f1ac10a37c3875dd79f424357a8a2a0ca248f902dbef4",
+      "failedTest": "pins the numbers of the game and every value that info() gives"
+    },
+    {
+      "name": "every game uses the first names of the list",
+      "file": "src/challenge/nsec3-guessing.ts",
+      "artifactSha256": "781492ba8e8e78df902f826df61351efa96da2a014edc23dd58e513a70e83b73",
+      "failedTest": "chooses new names, a new salt and new iterations for every game"
+    },
+    {
+      "name": "only the first part of the list is used",
+      "file": "src/challenge/nsec3-guessing.ts",
+      "artifactSha256": "27ef301569fdf80f100f7770ccca96b4a463c5a95f20526153494b50e067a4e9",
+      "failedTest": "chooses new names, a new salt and new iterations for every game"
+    },
+    {
+      "name": "the random names are not random",
+      "file": "src/challenge/nsec3-guessing.ts",
+      "artifactSha256": "3c13043a8a3124e16c626494d1a37a48e7ed636d2bd5df8bf2fdfbe927882df8",
+      "failedTest": "chooses new names, a new salt and new iterations for every game"
+    },
+    {
+      "name": "random names never use digits",
+      "file": "src/challenge/nsec3-guessing.ts",
+      "artifactSha256": "acbb6ff4c8b080338f454f2b89c23a91027c9c6f816b8c2219baa82cb083e464",
+      "failedTest": "chooses new names, a new salt and new iterations for every game"
+    },
+    {
+      "name": "every game has the same salt",
+      "file": "src/challenge/nsec3-guessing.ts",
+      "artifactSha256": "c15976ac68980e70e2ac467f29aa4b8dd2f0f9721aaf4419fa20b24bc5473bc9",
+      "failedTest": "chooses new names, a new salt and new iterations for every game"
+    },
+    {
+      "name": "the largest number of extra iterations never comes up",
+      "file": "src/challenge/nsec3-guessing.ts",
+      "artifactSha256": "58dc845c11c017bea5d6fe9617c72b918afeff9c49a438b5646cacbfb04c81a6",
+      "failedTest": "chooses new names, a new salt and new iterations for every game"
+    },
+    {
+      "name": "the smallest number of extra iterations is ignored",
+      "file": "src/challenge/nsec3-guessing.ts",
+      "artifactSha256": "5cf1a458003ec94a1b499edd4304a5864ac76fb0327f0de0d08411c7f109e4d6",
+      "failedTest": "chooses new names, a new salt and new iterations for every game"
+    },
+    {
+      "name": "info() gives the wrong zone name",
+      "file": "src/challenge/nsec3-guessing.ts",
+      "artifactSha256": "f165053604756843216af899be26743b5312958631c9d8c11a161ed632ae7bdd",
+      "failedTest": "pins the numbers of the game and every value that info() gives"
+    },
+    {
+      "name": "info() withholds the salt",
+      "file": "src/challenge/nsec3-guessing.ts",
+      "artifactSha256": "339a6c17eef9978c97c298556b9c8228a64a7f020fb2c2a2e1c77febfee79beb",
+      "failedTest": "pins the numbers of the game and every value that info() gives"
+    },
+    {
+      "name": "info() counts the first round as an extra one",
+      "file": "src/challenge/nsec3-guessing.ts",
+      "artifactSha256": "50f40ac957198f30d4fdca1179873edff87f2988f34091a8d773f5d26871f4c1",
+      "failedTest": "pins the numbers of the game and every value that info() gives"
+    },
+    {
+      "name": "info() leaves out a hash",
+      "file": "src/challenge/nsec3-guessing.ts",
+      "artifactSha256": "13cfac55a29202329e9d3f930a6d33e9f4acdb78c89a41f53b3e0279db806b26",
+      "failedTest": "pins the numbers of the game and every value that info() gives"
+    },
+    {
+      "name": "info() gives a shorter candidate list",
+      "file": "src/challenge/nsec3-guessing.ts",
+      "artifactSha256": "936c8f613569120e63292dce9bc9aba03633470c5502ce7fbc363f8ed455f51f",
+      "failedTest": "pins the numbers of the game and every value that info() gives"
+    },
+    {
+      "name": "the names themselves are given away",
+      "file": "src/challenge/nsec3-guessing.ts",
+      "artifactSha256": "621a8a46ae7d69b8cd219168bc73c977552a932b813ca570f48547ac3aba514f",
+      "failedTest": "pins the numbers of the game and every value that info() gives"
+    },
+    {
+      "name": "the zone is signed with other parameters than info() says",
+      "file": "src/challenge/nsec3-guessing.ts",
+      "artifactSha256": "858ff88abfb8fb04d09ecc37fdd04d42ac7abb98c0d060c2cc02d049df7a4c5d",
+      "failedTest": "reproduces the hashes in RFC 5155 and a zone computed with OpenSSL"
+    },
+    {
+      "name": "the call limit is not enforced",
+      "file": "src/challenge/nsec3-guessing.ts",
+      "artifactSha256": "1097430876b5a36d30c15316464208862fbc11b665592ba19e0f34ccd58b9bc1",
+      "failedTest": "stops the game on an argument to info(), too many calls or a second answer"
+    },
+    {
+      "name": "info() accepts an argument",
+      "file": "src/challenge/nsec3-guessing.ts",
+      "artifactSha256": "79ff19c20bf89ef255440b048ca0d1d4a3d84fdc3d7f83eb0f2dd393ed451067",
+      "failedTest": "stops the game on an argument to info(), too many calls or a second answer"
+    },
+    {
+      "name": "text is quietly turned into bytes",
+      "file": "src/challenge/nsec3-guessing.ts",
+      "artifactSha256": "27233e631b144bd47978b73fd205cd07bf9ad85f49354ac6d20e4e482b2d7737",
+      "failedTest": "reads an answer strictly and says what to change in it"
+    },
+    {
+      "name": "a list is read as names",
+      "file": "src/challenge/nsec3-guessing.ts",
+      "artifactSha256": "4e02c61765374f205a296abd8f0f6763156ec0d8bb483f12ca05b96ff4c4c4ac",
+      "failedTest": "reads an answer strictly and says what to change in it"
+    },
+    {
+      "name": "a line break after the last name is accepted",
+      "file": "src/challenge/nsec3-guessing.ts",
+      "artifactSha256": "ec49bb4a0fee2c18438bd60cab06cdf6bd0972aa93e8057a6ee5f0521aa69b75",
+      "failedTest": "reads an answer strictly and says what to change in it"
+    },
+    {
+      "name": "uppercase names are accepted",
+      "file": "src/challenge/nsec3-guessing.ts",
+      "artifactSha256": "af5e963e5ae7a0ad0eba631576a61834d6bb3e9a31ab800591cbedc930391d20",
+      "failedTest": "reads an answer strictly and says what to change in it"
+    },
+    {
+      "name": "a name without its last dot is accepted",
+      "file": "src/challenge/nsec3-guessing.ts",
+      "artifactSha256": "3424488c52151825ed656b98e1a1f13d2a3b705126608999e36033f6b3e5ce2e",
+      "failedTest": "reads an answer strictly and says what to change in it"
+    },
+    {
+      "name": "a byte order mark is dropped silently",
+      "file": "src/challenge/nsec3-guessing.ts",
+      "artifactSha256": "f022f09744240653bdd5fd88b658021ec8b86c6fbb55ef7e15629965b1e8df48",
+      "failedTest": "reads an answer strictly and says what to change in it"
+    },
+    {
+      "name": "a repeated name is accepted",
+      "file": "src/challenge/nsec3-guessing.ts",
+      "artifactSha256": "e5fd5f5101f1c22aa2e5753b09be3a7bd368b56eb32f5388431d80e951009da2",
+      "failedTest": "reads an answer strictly and says what to change in it"
+    },
+    {
+      "name": "any order is accepted",
+      "file": "src/challenge/nsec3-guessing.ts",
+      "artifactSha256": "df6cc6c38f026b3f5dea140e11f74eb11b5fc690aec840b9ed67ba4e74f07769",
+      "failedTest": "reads an answer strictly and says what to change in it"
+    },
+    {
+      "name": "names are ordered as text and not as DNS names",
+      "file": "src/challenge/nsec3-guessing.ts",
+      "artifactSha256": "abcd26a40ee1e447a4f9429cf2a9cdc34be245b415d7d9ae7defce326be979d9",
+      "failedTest": "reads an answer strictly and says what to change in it"
+    },
+    {
+      "name": "any character is accepted in a name",
+      "file": "src/challenge/nsec3-guessing.ts",
+      "artifactSha256": "b02d42aa43dd849b980b548bd3f564812eb59cf044fd1601b841c65653e82757",
+      "failedTest": "reads an answer strictly and says what to change in it"
+    },
+    {
+      "name": "an empty answer is refused and not judged",
+      "file": "src/challenge/nsec3-guessing.ts",
+      "artifactSha256": "8fd9ec4bfd116036052edabfffec1735e34bcfb1a9c29af7aff00a7bf9710d04",
+      "failedTest": "reads an answer strictly and says what to change in it"
+    },
+    {
+      "name": "an empty answer is explained like a missing name",
+      "file": "src/challenge/nsec3-guessing.ts",
+      "artifactSha256": "2b388b7518f728cd73392efedda9df1d72fe268208b4bba8ffd41291e9ed6e7b",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "a wrong name is explained like a missing name",
+      "file": "src/challenge/nsec3-guessing.ts",
+      "artifactSha256": "0672318e6336d2099429732f27ce31ff03d2bc8b542fbc5188834ee03e353e7d",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "a name from outside the list is explained like a missing name",
+      "file": "src/challenge/nsec3-guessing.ts",
+      "artifactSha256": "213c8c052e38948442182efac6985396f3543475654ede67df5e0e0d24cbf59a",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "the record hides the wrong names",
+      "file": "src/challenge/nsec3-guessing.ts",
+      "artifactSha256": "3bb95b993f7264eb19983d846844139832cb5b63674f82380bf6d6a0fc39a37a",
+      "failedTest": "records what was returned, wrong, missing and out of reach"
+    },
+    {
+      "name": "the record hides the names from outside the list",
+      "file": "src/challenge/nsec3-guessing.ts",
+      "artifactSha256": "d53ee30fb2bdb26017e1d966ad07e9ee0799927455b56a8229a3d4c14175389c",
+      "failedTest": "records what was returned, wrong, missing and out of reach"
+    },
+    {
+      "name": "the record hides the missing names",
+      "file": "src/challenge/nsec3-guessing.ts",
+      "artifactSha256": "9436370a7628d044175fb605cb02102c4c1fdacf56653efd6495331760e1fecc",
+      "failedTest": "records what was returned, wrong, missing and out of reach"
+    }
+  ],
+  "allKilled": true
+}

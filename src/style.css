@@ -87,18 +87,18 @@ body {
   padding: 0 clamp(0.9rem, 3vw, 2rem) 3rem;
 }
 
-#app p {
+#app p:where(:not(#challenge *)) {
   margin: 0 0 0.75rem;
 }
 
-#app a {
+#app a:where(:not(#challenge *)) {
   color: var(--accent-strong);
   /* A persistent underline: colour alone is not a link affordance. */
   text-decoration: underline;
   text-underline-offset: 0.15em;
 }
 
-#app a:hover {
+#app a:hover:where(:not(#challenge *)) {
   color: var(--text);
 }
 
@@ -275,12 +275,12 @@ body {
   color: var(--text-dim);
   max-width: 78ch;
 }
-.panel h3 {
+.panel h3:where(:not(#challenge *)) {
   margin: 1.5rem 0 0.5rem;
   font-size: 1.02rem;
   letter-spacing: 0.02em;
 }
-.panel h4 {
+.panel h4:where(:not(#challenge *)) {
   margin: 1rem 0 0.4rem;
   font-size: 0.92rem;
   letter-spacing: 0.04em;
@@ -349,9 +349,9 @@ body {
   align-items: center;
 }
 
-#app input[type='text'],
-#app input[type='number'],
-#app select {
+#app input[type='text']:where(:not(#challenge *)),
+#app input[type='number']:where(:not(#challenge *)),
+#app select:where(:not(#challenge *)) {
   font: inherit;
   font-size: 0.87rem;
   padding: 0.45rem 0.6rem;
@@ -360,7 +360,7 @@ body {
   background-color: var(--surface-2);
   color: var(--text);
 }
-#app select {
+#app select:where(:not(#challenge *)) {
   /* A styled select needs its own chevron once the native one is removed. */
   appearance: none;
   padding-right: 2rem;
@@ -376,7 +376,7 @@ body {
   accent-color: var(--accent);
   min-width: 12rem;
 }
-#app label {
+#app label:where(:not(#challenge *)) {
   font-size: 0.85rem;
   color: var(--text-dim);
 }
@@ -1003,6 +1003,53 @@ table.data td.mono {
   *::after {
     transition-duration: 0.01ms !important;
   }
+}
+
+/* ── Student Challenge (the shared panel brings its own stylesheet) ──────── */
+
+.challenge-callout {
+  background-color: var(--accent-tint);
+}
+.challenge-callout a {
+  font-weight: 700;
+}
+/* The shared panel has its own type sizes and spacing. So this page's rules for p, a, label, input,
+   select, h3 and h4 stop at its edge, with :where(:not(#challenge *)), which adds no weight to them.
+   The page's own .field rows are a different thing from the panel's form fields. */
+.student-workspace .field {
+  display: block;
+  gap: 0;
+  padding: 0;
+  border-bottom: 0;
+}
+#challenge {
+  /* The shared panel reads these names. They point at this page's own colours. */
+  --student-accent: var(--accent);
+  --student-accent-hover: var(--accent-strong);
+  --student-accent-ink: var(--on-fill);
+  --student-bg: var(--bg);
+  --student-bg-raised: var(--surface-2);
+  --student-surface: var(--surface);
+  --student-surface-2: var(--surface-2);
+  --student-surface-3: var(--surface-3);
+  --student-border: var(--border);
+  --student-border-strong: var(--control-border);
+  --student-text: var(--text);
+  --student-text-dim: var(--text-dim);
+  --student-text-muted: var(--text-muted);
+  --student-neutral: var(--text-dim);
+  --student-neutral-bg: var(--surface-2);
+  --student-ok: var(--ok);
+  --student-ok-bg: var(--ok-tint);
+  --student-ok-ink: var(--text);
+  --student-warning: var(--warn);
+  --student-warning-bg: var(--warn-tint);
+  --student-alarm: var(--bad);
+  --student-alarm-bg: var(--bad-tint);
+  --student-alarm-ink: var(--text);
+  --student-display: var(--sans);
+  /* Its tab panel brings the frame and the padding. */
+  scroll-margin-top: 5rem;
 }
 
 #further-reading, #further-reading * { box-sizing: border-box; }

@@ -367,7 +367,7 @@ export async function auditNonText(page: Page, within = 'body *'): Promise<NonTe
     /**
      * Style and geometry are memoised per element for one pass.
      *
-     * A driven pass here walks seven tabpanels, and the expensive part is the
+     * A driven pass here walks eight tabpanels, and the expensive part is the
      * NSEC3 tab once a run has completed: two dozen recovered-name chips, the
      * meter, the hash trace and three rows of pressed control buttons — all
      * siblings re-walking the same ancestors up to `<body>`. Without the

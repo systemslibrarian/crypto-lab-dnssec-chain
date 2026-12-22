@@ -629,3 +629,33 @@ test('signed answers and denial privacy have explicit limits', async ({ page }) 
   await expect(nsec5.locator('a[href="https://eprint.iacr.org/2014/582"]')).toHaveCount(1);
   await expect(nsec5.locator('a[href="https://eprint.iacr.org/2017/099"]')).toHaveCount(1);
 });
+
+test('the Challenge is the last tab, keeps the program, and is in the address only while it is open', async ({ page }) => {
+  await boot(page);
+  const tab = page.getByRole('tab').last();
+  await expect(tab).toHaveText('Challenge');
+  await expect(page.locator('#challenge')).toHaveCount(0);
+
+  await tab.click();
+  await expect(page).toHaveURL(/#challenge$/);
+  await page.locator('#student-code').fill('# my own program');
+
+  await openTab(page, 'Walk the zone');
+  await expect(page.locator('#challenge')).toBeHidden();
+  expect(new URL(page.url()).hash).toBe('');
+
+  // By keyboard: End opens the last tab, and the arrow keys go around.
+  await page.keyboard.press('End');
+  await expect(tab).toBeFocused();
+  await expect(page).toHaveURL(/#challenge$/);
+  await expect(page.locator('#student-code')).toHaveValue('# my own program');
+  await page.keyboard.press('ArrowRight');
+  await expect(page.locator('#panel-chain')).toBeVisible();
+  expect(new URL(page.url()).hash).toBe('');
+
+  // The link at the top moves the keyboard into the panel, not only the picture.
+  await page.locator('.challenge-callout a').focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#panel-challenge')).toBeFocused();
+  await expect(page.locator('#student-code')).toHaveValue('# my own program');
+});

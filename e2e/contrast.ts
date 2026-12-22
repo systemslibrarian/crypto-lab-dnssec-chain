@@ -415,7 +415,7 @@ export async function auditContrast(
     /**
      * Style and geometry are memoised per element for one pass.
      *
-     * A driven pass here walks a seven-panel document, and the expensive part
+     * A driven pass here walks an eight-panel document, and the expensive part
      * is the chain tab with its raw-capture disclosure open: 135 lines of
      * `dig` output inside one `<pre>`, plus every link's checklist, its DS
      * digest comparison and its signed-octet runs — all of them siblings
