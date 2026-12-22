@@ -207,6 +207,9 @@ Signing the in-page hierarchy takes roughly 100–300 ms — three zones, around
 
 - **DNSSEC resource records.** R. Arends, R. Austein, M. Larson, D. Massey, S. Rose. Resource Records for the DNS Security Extensions. RFC 4034, 2005. [doi:10.17487/RFC4034](https://doi.org/10.17487/RFC4034). Wire-format definitions for DNSKEY, RRSIG, DS and authenticated denial records.
 - **DNSSEC validation protocol.** R. Arends, R. Austein, M. Larson, D. Massey, S. Rose. Protocol Modifications for the DNS Security Extensions. RFC 4035, 2005. [doi:10.17487/RFC4035](https://doi.org/10.17487/RFC4035). Protocol reference for DNSSEC signing, validation and resolver processing.
+- **DNSSEC key rollover.** O. Kolkman, W. Mekking, R. Gieben. DNSSEC Operational Practices, Version 2. RFC 6781, RFC Editor, 2012. [doi:10.17487/RFC6781](https://doi.org/10.17487/RFC6781). Section 4.1 describes the pre-publish and double-signature key rollovers modeled by the rollover exhibit.
+- **DNSSEC implementation clarifications.** S. Weiler, D. Blacka (eds.). Clarifications and Implementation Notes for DNS Security (DNSSEC). RFC 6840, RFC Editor, 2013. [doi:10.17487/RFC6840](https://doi.org/10.17487/RFC6840). Clarifies the core DNSSEC specifications, including the original-TTL canonicalization rule already documented by the lab.
+- **EdDSA DNSSEC profile.** O. Sury, R. Edmonds. Edwards-Curve Digital Security Algorithm (EdDSA) for DNSSEC. RFC 8080, RFC Editor, 2017. [doi:10.17487/RFC8080](https://doi.org/10.17487/RFC8080). The key and signature profile for the lab’s Ed25519 DNSSEC path. Its Section 6 examples require Verified Errata 4935, as recorded in the existing vector notes.
 
 <!-- END GENERATED FURTHER READING -->
 

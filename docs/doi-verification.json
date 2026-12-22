@@ -1,5 +1,5 @@
 {
-  "checkedUtc": "2026-12-21T12:17:22.739519+00:00",
+  "checkedUtc": "2026-12-22T00:25:50.322430+00:00",
   "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
   "records": [
     {
@@ -37,6 +37,69 @@
       "crossrefSource": "https://api.crossref.org/works/10.17487/RFC4035",
       "catalogId": null,
       "catalogStatus": "Unresolved after bounded exact-DOI and title searches; no catalog identity assigned."
+    },
+    {
+      "doi": "10.17487/RFC6781",
+      "crossrefDoi": "10.17487/rfc6781",
+      "title": "DNSSEC Operational Practices, Version 2",
+      "authors": [
+        "O. Kolkman",
+        "W. Mekking",
+        "R. Gieben"
+      ],
+      "editors": [],
+      "year": 2012,
+      "publisher": "RFC Editor",
+      "citation": "O. Kolkman, W. Mekking, R. Gieben. DNSSEC Operational Practices, Version 2. RFC 6781, RFC Editor, 2012.",
+      "officialSource": "https://www.rfc-editor.org/info/rfc6781",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC6781",
+      "catalogId": null,
+      "checkedUtc": "2026-12-22T00:25:50.321989+00:00",
+      "primaryMetadataSource": "https://www.rfc-editor.org/rfc/rfc6781.html",
+      "editionNote": "December 2012 Informational RFC. Section 4.1 supplies the operational rollover reference; this is not a new algorithm-policy review.",
+      "catalogIdentityStatus": "Current Master Catalog identity unresolved; no catalog identifier inferred."
+    },
+    {
+      "doi": "10.17487/RFC6840",
+      "crossrefDoi": "10.17487/rfc6840",
+      "title": "Clarifications and Implementation Notes for DNS Security (DNSSEC)",
+      "authors": [],
+      "editors": [
+        "S. Weiler",
+        "D. Blacka"
+      ],
+      "year": 2013,
+      "publisher": "RFC Editor",
+      "citation": "S. Weiler, D. Blacka (eds.). Clarifications and Implementation Notes for DNS Security (DNSSEC). RFC 6840, RFC Editor, 2013.",
+      "officialSource": "https://www.rfc-editor.org/info/rfc6840",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC6840",
+      "catalogId": null,
+      "checkedUtc": "2026-12-22T00:25:50.322291+00:00",
+      "primaryMetadataSource": "https://www.rfc-editor.org/rfc/rfc6840.html",
+      "editionNote": "February 2013 Standards Track RFC. Sam Weiler and David Blacka are editors, as recorded by both the RFC Editor and Crossref.",
+      "catalogIdentityStatus": "Current Master Catalog identity unresolved; no catalog identifier inferred."
+    },
+    {
+      "doi": "10.17487/RFC8080",
+      "crossrefDoi": "10.17487/rfc8080",
+      "title": "Edwards-Curve Digital Security Algorithm (EdDSA) for DNSSEC",
+      "authors": [
+        "O. Sury",
+        "R. Edmonds"
+      ],
+      "editors": [],
+      "year": 2017,
+      "publisher": "RFC Editor",
+      "citation": "O. Sury, R. Edmonds. Edwards-Curve Digital Security Algorithm (EdDSA) for DNSSEC. RFC 8080, RFC Editor, 2017.",
+      "officialSource": "https://www.rfc-editor.org/info/rfc8080",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC8080",
+      "catalogId": null,
+      "checkedUtc": "2026-12-22T00:25:50.322423+00:00",
+      "primaryMetadataSource": "https://www.rfc-editor.org/rfc/rfc8080.html",
+      "editionNote": "February 2017 Standards Track RFC. Section 6 examples are read with Verified Errata 4935 (verified 2017-02-16), consistent with the existing vector provenance; no vectors changed.",
+      "errataSource": "https://www.rfc-editor.org/errata_search.php?eid=4935",
+      "catalogIdentityStatus": "Current Master Catalog identity unresolved; no catalog identifier inferred."
     }
-  ]
+  ],
+  "enrichmentScope": "Add directly relevant protocol, construction and secure-implementation references for existing lab panels; preserve prior citations, application behavior and rollout acceptance states."
 }
