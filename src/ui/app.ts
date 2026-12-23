@@ -1,5 +1,7 @@
 /**
  * The page shell: hero, plain-language intro, honest scoping, and the tabs.
+ * Further reading, Related demos and the scripture footer are static in
+ * `index.html`, inside `#app`; this shell is placed in front of them.
  *
  * Panels render LAZILY on first activation and are `hidden` until then, so
  * what a reader arrives at is one panel, not eight. That is also what makes
@@ -17,7 +19,6 @@ import { renderNsec3Panel } from './panels/nsec3.ts';
 import { renderOnlinePanel } from './panels/online.ts';
 import { renderRolloverPanel } from './panels/rollover.ts';
 import { mountDnssecChainChallenge } from '../student-challenge.ts';
-import { readingBlocks } from './reading.ts';
 
 interface TabSpec {
   readonly id: string;
@@ -141,8 +142,9 @@ function scopeNote(): HTMLElement {
 
 export function mount(root: HTMLElement): void {
   const main = el('main', { id: 'main' });
+  // The exhibit strip: the tab list, one numbered cell per exhibit, Challenge last.
   const tablist = el('div', {
-    class: 'tablist',
+    class: 'exhibit-strip',
     role: 'tablist',
     'aria-label': 'DNSSEC exhibits',
   });
@@ -184,17 +186,21 @@ export function mount(root: HTMLElement): void {
   TABS.forEach((tab, index) => {
     const button = el('button', {
       type: 'button',
-      class: 'tab-btn',
+      class: 'tab-btn exhibit-strip-item',
       role: 'tab',
       id: `tab-${tab.id}`,
       'aria-controls': `panel-${tab.id}`,
       'aria-selected': index === 0 ? 'true' : 'false',
       tabindex: index === 0 ? '0' : '-1',
     }, [
-      index === CHALLENGE ? null : el('span', { class: 'tab-index', 'aria-hidden': 'true', text: `${index + 1}` }),
-      tab.label,
+      el('span', { class: 'exhibit-strip-num', 'aria-hidden': 'true', text: String(index + 1).padStart(2, '0') }),
+      ` ${tab.label}`,
     ]);
-    button.addEventListener('click', () => choose(index));
+    button.addEventListener('click', () => {
+      choose(index);
+      // A click also brings the panel's top to just under the sticky top bar (its scroll-margin-top).
+      panels[index]?.scrollIntoView({ block: 'start' });
+    });
     button.addEventListener('keydown', (event) => {
       const keys: Record<string, number> = {
         ArrowRight: (index + 1) % TABS.length,
@@ -226,18 +232,11 @@ export function mount(root: HTMLElement): void {
   ]);
 
   main.append(intro(), tabs, scopeNote());
-  root.append(hero(), challengeCallout(), main, ...readingBlocks(), footer());
+  // In front of Further reading, Related demos and the footer, which index.html already holds.
+  root.prepend(hero(), challengeCallout(), main);
   if (!followLink()) activate(0);
   window.addEventListener('hashchange', () => {
     // The browser looked for the panel before its tab was open, so the keyboard is moved here.
     if (followLink()) panels[CHALLENGE]?.focus({ preventScroll: true });
   });
-}
-
-function footer(): HTMLElement {
-  return el('footer', { class: 'scripture-footer' }, [
-    el('p', {
-      text: 'So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31',
-    }),
-  ]);
 }

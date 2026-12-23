@@ -633,7 +633,9 @@ test('signed answers and denial privacy have explicit limits', async ({ page }) 
 test('the Challenge is the last tab, keeps the program, and is in the address only while it is open', async ({ page }) => {
   await boot(page);
   const tab = page.getByRole('tab').last();
-  await expect(tab).toHaveText('Challenge');
+  // The strip numbers every cell, Challenge too; the number is hidden from the name.
+  await expect(tab).toHaveText('08 Challenge');
+  await expect(tab).toHaveAccessibleName('Challenge');
   await expect(page.locator('#challenge')).toHaveCount(0);
 
   await tab.click();

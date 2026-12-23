@@ -246,7 +246,46 @@
         else dedupeBanner();
       })();
     </script>
-    <div id="app"></div>
+    <div id="app">
+<!-- BEGIN GENERATED FURTHER READING -->
+
+<section id="further-reading" aria-labelledby="further-reading-title">
+    <h2 id="further-reading-title">Further reading</h2>
+    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+    <ul role="list">
+      <li><strong>DNSSEC resource records.</strong> R. Arends, R. Austein, M. Larson, D. Massey, S. Rose. Resource Records for the DNS Security Extensions. RFC 4034, 2005. <a href="https://doi.org/10.17487/RFC4034" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC4034</a>. Wire-format definitions for DNSKEY, RRSIG, DS and authenticated denial records.</li>
+      <li><strong>DNSSEC validation protocol.</strong> R. Arends, R. Austein, M. Larson, D. Massey, S. Rose. Protocol Modifications for the DNS Security Extensions. RFC 4035, 2005. <a href="https://doi.org/10.17487/RFC4035" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC4035</a>. Protocol reference for DNSSEC signing, validation and resolver processing.</li>
+      <li><strong>Zone enumeration and NSEC5.</strong> S. Goldberg, M. Naor, D. Papadopoulos, L. Reyzin, S. Vasant, A. Ziv. NSEC5: Provably Preventing DNSSEC Zone Enumeration. Network and Distributed System Security Symposium (NDSS), 2015. <a href="https://doi.org/10.14722/ndss.2015.23211" target="_blank" rel="noopener noreferrer">doi:10.14722/ndss.2015.23211</a>. Explains why NSEC and NSEC3 let an attacker learn a zone’s names from a few online queries and an offline dictionary attack, proves that DNSSEC cannot resist both network attackers and enumeration without signing responses online, and proposes NSEC5, an NSEC3 variant with an RSA-based keyed hash: the research behind Exhibits 4 to 6.</li>
+      <li><strong>NSEC3 dictionary attack at scale.</strong> M. Wander, L. Schwittmann, C. Boelmann, T. Weis. GPU-Based NSEC3 Hash Breaking. IEEE International Symposium on Network Computing and Applications (NCA), pp. 137–144, 2014. <a href="https://doi.org/10.1109/NCA.2014.27" target="_blank" rel="noopener noreferrer">doi:10.1109/NCA.2014.27</a>. A GPU attack on NSEC3 hashes that recovered 64% of the DNSSEC names in .com in 4.5 days, and shows that strengthening the NSEC3 hash raises the attacker’s cost no faster than the server’s: the guessing attack of Exhibit 5 and the Challenge.</li>
+      <li><strong>KeyTrap attack on validating resolvers.</strong> E. Heftrig, H. Schulmann, N. Vogel, M. Waidner. The Harder You Try, The Harder You Fail: The KeyTrap Denial-of-Service Algorithmic Complexity Attacks on DNSSEC. ACM SIGSAC Conference on Computer and Communications Security (CCS), pp. 497–510, 2024. <a href="https://doi.org/10.1145/3658644.3670389" target="_blank" rel="noopener noreferrer">doi:10.1145/3658644.3670389</a>. Shows that the DNSSEC standards’ liberal handling of every key and signature a server sends lets one crafted DNS packet raise a validating resolver’s CPU instruction count about two million times and stall some for hours (CVE-2023-50387): an attack on the validation logic of Exhibits 1 and 2.</li>
+      <li><strong>DNSSEC key rollover.</strong> O. Kolkman, W. Mekking, R. Gieben. DNSSEC Operational Practices, Version 2. RFC 6781, RFC Editor, 2012. <a href="https://doi.org/10.17487/RFC6781" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC6781</a>. Section 4.1 describes the pre-publish and double-signature key rollovers modeled by the rollover exhibit.</li>
+      <li><strong>DNSSEC implementation clarifications.</strong> S. Weiler, D. Blacka (eds.). Clarifications and Implementation Notes for DNS Security (DNSSEC). RFC 6840, RFC Editor, 2013. <a href="https://doi.org/10.17487/RFC6840" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC6840</a>. Clarifies the core DNSSEC specifications, including the original-TTL canonicalization rule already documented by the lab.</li>
+      <li><strong>EdDSA DNSSEC profile.</strong> O. Sury, R. Edmonds. Edwards-Curve Digital Security Algorithm (EdDSA) for DNSSEC. RFC 8080, RFC Editor, 2017. <a href="https://doi.org/10.17487/RFC8080" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC8080</a>. The key and signature profile for the lab’s Ed25519 DNSSEC path. Its Section 6 examples require Verified Errata 4935, as recorded in the existing vector notes.</li>
+    </ul>
+  </section>
+
+<!-- END GENERATED FURTHER READING -->
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+<nav class="related-demos" aria-labelledby="related-demos-title">
+    <h2 id="related-demos-title">Related demos</h2>
+    <ul role="list">
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-pki-chain/">PKI Chain</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-chain-of-trust/">Chain of Trust</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-time-trust/">Time Trust</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-merkle-proofs/">Merkle Proofs</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-accumulator/">Accumulator</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-blind-hello/">Blind Hello</a></li>
+    </ul>
+  </nav>
+
+<!-- END GENERATED RELATED DEMOS -->
+
+      <footer class="scripture-footer">
+        <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
+      </footer>
+    </div>
 <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
