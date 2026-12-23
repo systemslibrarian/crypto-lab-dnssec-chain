@@ -190,16 +190,6 @@ npm run capture    # scripts/capture-chain.sh -> src/vectors/pinned-chain.txt
 
 ---
 
-## Related Demos
-
-- **[PKI Chain](https://systemslibrarian.github.io/crypto-lab-pki-chain/)** — the *other* trust hierarchy. X.509 certificate chains, trust stores and Certificate Transparency. Reading the two side by side is the point: same idea, entirely disjoint infrastructure, and DNSSEC's hierarchy is the one that answers first.
-- **[Chain of Trust](https://systemslibrarian.github.io/crypto-lab-chain-of-trust/)** — the general shape of delegated trust, without the DNS specifics.
-- **[Time Trust](https://systemslibrarian.github.io/crypto-lab-time-trust/)** — why a wrong clock is a security failure. `RRSIG_NOT_YET_VALID` in the second exhibit is that lab's thesis with a DNS accent.
-- **[Merkle Proofs](https://systemslibrarian.github.io/crypto-lab-merkle-proofs/)** and **[Accumulator](https://systemslibrarian.github.io/crypto-lab-accumulator/)** — the other ways to prove *non*-membership. An accumulator answers "not in the set" with a constant-size proof; NSEC answers it by naming the neighbours, and that difference is the whole of the fourth exhibit.
-- **[Blind Hello](https://systemslibrarian.github.io/crypto-lab-blind-hello/)** — Encrypted ClientHello. The honest cross-link, stated on this page too: RFC 9849 §10.2 specifies that ECH delivers its configuration through SVCB/HTTPS records *without requiring any verifiable authenticity or provenance information*, and names DNSSEC and encrypted DNS transport as two separate defences against DNS tampering. DNSSEC is an available protection for the ECHConfig, **not** the source of ECH's authenticity — that comes from the TLS certificate for the configuration's public name.
-
----
-
 ## Build & Verify
 
 **167 unit tests pass** (Vitest), across eight files. The ones that decide whether anything else means something:
@@ -245,12 +235,30 @@ Signing the in-page hierarchy takes roughly 100–300 ms — three zones, around
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
 - **DNSSEC resource records.** R. Arends, R. Austein, M. Larson, D. Massey, S. Rose. Resource Records for the DNS Security Extensions. RFC 4034, 2005. [doi:10.17487/RFC4034](https://doi.org/10.17487/RFC4034). Wire-format definitions for DNSKEY, RRSIG, DS and authenticated denial records.
 - **DNSSEC validation protocol.** R. Arends, R. Austein, M. Larson, D. Massey, S. Rose. Protocol Modifications for the DNS Security Extensions. RFC 4035, 2005. [doi:10.17487/RFC4035](https://doi.org/10.17487/RFC4035). Protocol reference for DNSSEC signing, validation and resolver processing.
+- **Zone enumeration and NSEC5.** S. Goldberg, M. Naor, D. Papadopoulos, L. Reyzin, S. Vasant, A. Ziv. NSEC5: Provably Preventing DNSSEC Zone Enumeration. Network and Distributed System Security Symposium (NDSS), 2015. [doi:10.14722/ndss.2015.23211](https://doi.org/10.14722/ndss.2015.23211). Explains why NSEC and NSEC3 let an attacker learn a zone’s names from a few online queries and an offline dictionary attack, proves that DNSSEC cannot resist both network attackers and enumeration without signing responses online, and proposes NSEC5, an NSEC3 variant with an RSA-based keyed hash: the research behind Exhibits 4 to 6.
+- **NSEC3 dictionary attack at scale.** M. Wander, L. Schwittmann, C. Boelmann, T. Weis. GPU-Based NSEC3 Hash Breaking. IEEE International Symposium on Network Computing and Applications (NCA), pp. 137–144, 2014. [doi:10.1109/NCA.2014.27](https://doi.org/10.1109/NCA.2014.27). A GPU attack on NSEC3 hashes that recovered 64% of the DNSSEC names in .com in 4.5 days, and shows that strengthening the NSEC3 hash raises the attacker’s cost no faster than the server’s: the guessing attack of Exhibit 5 and the Challenge.
+- **KeyTrap attack on validating resolvers.** E. Heftrig, H. Schulmann, N. Vogel, M. Waidner. The Harder You Try, The Harder You Fail: The KeyTrap Denial-of-Service Algorithmic Complexity Attacks on DNSSEC. ACM SIGSAC Conference on Computer and Communications Security (CCS), pp. 497–510, 2024. [doi:10.1145/3658644.3670389](https://doi.org/10.1145/3658644.3670389). Shows that the DNSSEC standards’ liberal handling of every key and signature a server sends lets one crafted DNS packet raise a validating resolver’s CPU instruction count about two million times and stall some for hours (CVE-2023-50387): an attack on the validation logic of Exhibits 1 and 2.
 - **DNSSEC key rollover.** O. Kolkman, W. Mekking, R. Gieben. DNSSEC Operational Practices, Version 2. RFC 6781, RFC Editor, 2012. [doi:10.17487/RFC6781](https://doi.org/10.17487/RFC6781). Section 4.1 describes the pre-publish and double-signature key rollovers modeled by the rollover exhibit.
 - **DNSSEC implementation clarifications.** S. Weiler, D. Blacka (eds.). Clarifications and Implementation Notes for DNS Security (DNSSEC). RFC 6840, RFC Editor, 2013. [doi:10.17487/RFC6840](https://doi.org/10.17487/RFC6840). Clarifies the core DNSSEC specifications, including the original-TTL canonicalization rule already documented by the lab.
 - **EdDSA DNSSEC profile.** O. Sury, R. Edmonds. Edwards-Curve Digital Security Algorithm (EdDSA) for DNSSEC. RFC 8080, RFC Editor, 2017. [doi:10.17487/RFC8080](https://doi.org/10.17487/RFC8080). The key and signature profile for the lab’s Ed25519 DNSSEC path. Its Section 6 examples require Verified Errata 4935, as recorded in the existing vector notes.
 
 <!-- END GENERATED FURTHER READING -->
 
-The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [PKI Chain](https://systemslibrarian.github.io/crypto-lab-pki-chain/)
+- [Chain of Trust](https://systemslibrarian.github.io/crypto-lab-chain-of-trust/)
+- [Time Trust](https://systemslibrarian.github.io/crypto-lab-time-trust/)
+- [Merkle Proofs](https://systemslibrarian.github.io/crypto-lab-merkle-proofs/)
+- [Accumulator](https://systemslibrarian.github.io/crypto-lab-accumulator/)
+- [Blind Hello](https://systemslibrarian.github.io/crypto-lab-blind-hello/)
+
+<!-- END GENERATED RELATED DEMOS -->
+
+The page and these two lists share `src/reading.json` and `src/related.json`. Run `npm run reading:write` in the application directory after editing either; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.

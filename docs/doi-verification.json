@@ -39,6 +39,62 @@
       "catalogStatus": "Unresolved after bounded exact-DOI and title searches; no catalog identity assigned."
     },
     {
+      "doi": "10.14722/ndss.2015.23211",
+      "title": "NSEC5: Provably Preventing DNSSEC Zone Enumeration",
+      "authors": [
+        "Sharon Goldberg",
+        "Moni Naor",
+        "Dimitrios Papadopoulos",
+        "Leonid Reyzin",
+        "Sachin Vasant",
+        "Asaf Ziv"
+      ],
+      "year": 2015,
+      "venue": "Network and Distributed System Security Symposium (NDSS)",
+      "citation": "S. Goldberg, M. Naor, D. Papadopoulos, L. Reyzin, S. Vasant, A. Ziv. NSEC5: Provably Preventing DNSSEC Zone Enumeration. Network and Distributed System Security Symposium (NDSS), 2015.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.14722/ndss.2015.23211",
+      "catalogId": "CL9755",
+      "checkedUtc": "2026-12-23T04:01:44+00:00",
+      "catalogStatus": "Master Catalog row CL9755 has the same title, DOI and first author. Its year, 2014, is the year of the IACR ePrint version (2014/582); OpenAlex dates the NDSS paper 2015, the year cited here.",
+      "abstractSource": "OpenAlex holds only a truncated abstract for this DOI. The note was checked against the full abstract in OpenAlex's record of the same paper's ePrint version: https://api.openalex.org/works/W2949216257"
+    },
+    {
+      "doi": "10.1109/NCA.2014.27",
+      "title": "GPU-Based NSEC3 Hash Breaking",
+      "authors": [
+        "Matthäus Wander",
+        "Lorenz Schwittmann",
+        "Christopher Boelmann",
+        "Torben Weis"
+      ],
+      "year": 2014,
+      "venue": "IEEE International Symposium on Network Computing and Applications (NCA)",
+      "pages": "137–144",
+      "citation": "M. Wander, L. Schwittmann, C. Boelmann, T. Weis. GPU-Based NSEC3 Hash Breaking. IEEE International Symposium on Network Computing and Applications (NCA), pp. 137–144, 2014.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/nca.2014.27",
+      "catalogId": null,
+      "checkedUtc": "2026-12-23T04:01:44+00:00",
+      "catalogStatus": "Not in the Master Catalog: no row has this DOI or title."
+    },
+    {
+      "doi": "10.1145/3658644.3670389",
+      "title": "The Harder You Try, The Harder You Fail: The KeyTrap Denial-of-Service Algorithmic Complexity Attacks on DNSSEC",
+      "authors": [
+        "Elias Heftrig",
+        "Haya Schulmann",
+        "Niklas Vogel",
+        "Michael Waidner"
+      ],
+      "year": 2024,
+      "venue": "ACM SIGSAC Conference on Computer and Communications Security (CCS)",
+      "pages": "497–510",
+      "citation": "E. Heftrig, H. Schulmann, N. Vogel, M. Waidner. The Harder You Try, The Harder You Fail: The KeyTrap Denial-of-Service Algorithmic Complexity Attacks on DNSSEC. ACM SIGSAC Conference on Computer and Communications Security (CCS), pp. 497–510, 2024.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/3658644.3670389",
+      "catalogId": "ARX-2406.03133v1",
+      "checkedUtc": "2026-12-23T04:01:44+00:00",
+      "catalogStatus": "Master Catalog row ARX-2406.03133v1 is the arXiv version (10.48550/arxiv.2406.03133) with the same title, year and first author. OpenAlex resolves both DOIs to one work (W4405182288); the published CCS version is cited."
+    },
+    {
       "doi": "10.17487/RFC6781",
       "crossrefDoi": "10.17487/rfc6781",
       "title": "DNSSEC Operational Practices, Version 2",
@@ -73,11 +129,11 @@
       "citation": "S. Weiler, D. Blacka (eds.). Clarifications and Implementation Notes for DNS Security (DNSSEC). RFC 6840, RFC Editor, 2013.",
       "officialSource": "https://www.rfc-editor.org/info/rfc6840",
       "crossrefSource": "https://api.crossref.org/works/10.17487/RFC6840",
-      "catalogId": null,
+      "catalogId": "CL30826",
       "checkedUtc": "2026-12-22T00:25:50.322291+00:00",
       "primaryMetadataSource": "https://www.rfc-editor.org/rfc/rfc6840.html",
       "editionNote": "February 2013 Standards Track RFC. Sam Weiler and David Blacka are editors, as recorded by both the RFC Editor and Crossref.",
-      "catalogIdentityStatus": "Current Master Catalog identity unresolved; no catalog identifier inferred."
+      "catalogIdentityStatus": "Master Catalog row CL30826 has the same title, year (2013) and editors; the catalog row records no DOI."
     },
     {
       "doi": "10.17487/RFC8080",

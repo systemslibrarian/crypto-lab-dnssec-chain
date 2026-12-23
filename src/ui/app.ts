@@ -17,6 +17,7 @@ import { renderNsec3Panel } from './panels/nsec3.ts';
 import { renderOnlinePanel } from './panels/online.ts';
 import { renderRolloverPanel } from './panels/rollover.ts';
 import { mountDnssecChainChallenge } from '../student-challenge.ts';
+import { readingBlocks } from './reading.ts';
 
 interface TabSpec {
   readonly id: string;
@@ -225,7 +226,7 @@ export function mount(root: HTMLElement): void {
   ]);
 
   main.append(intro(), tabs, scopeNote());
-  root.append(hero(), challengeCallout(), main, footer());
+  root.append(hero(), challengeCallout(), main, ...readingBlocks(), footer());
   if (!followLink()) activate(0);
   window.addEventListener('hashchange', () => {
     // The browser looked for the panel before its tab was open, so the keyboard is moved here.

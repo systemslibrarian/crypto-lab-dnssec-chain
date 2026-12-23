@@ -16,6 +16,30 @@
     "note": "Protocol reference for DNSSEC signing, validation and resolver processing."
   },
   {
+    "label": "Zone enumeration and NSEC5",
+    "citation": "S. Goldberg, M. Naor, D. Papadopoulos, L. Reyzin, S. Vasant, A. Ziv. NSEC5: Provably Preventing DNSSEC Zone Enumeration. Network and Distributed System Security Symposium (NDSS), 2015.",
+    "doi": "10.14722/ndss.2015.23211",
+    "catalogId": "CL9755",
+    "checkedUtc": "2026-12-23",
+    "note": "Explains why NSEC and NSEC3 let an attacker learn a zone’s names from a few online queries and an offline dictionary attack, proves that DNSSEC cannot resist both network attackers and enumeration without signing responses online, and proposes NSEC5, an NSEC3 variant with an RSA-based keyed hash: the research behind Exhibits 4 to 6."
+  },
+  {
+    "label": "NSEC3 dictionary attack at scale",
+    "citation": "M. Wander, L. Schwittmann, C. Boelmann, T. Weis. GPU-Based NSEC3 Hash Breaking. IEEE International Symposium on Network Computing and Applications (NCA), pp. 137–144, 2014.",
+    "doi": "10.1109/NCA.2014.27",
+    "catalogId": null,
+    "checkedUtc": "2026-12-23",
+    "note": "A GPU attack on NSEC3 hashes that recovered 64% of the DNSSEC names in .com in 4.5 days, and shows that strengthening the NSEC3 hash raises the attacker’s cost no faster than the server’s: the guessing attack of Exhibit 5 and the Challenge."
+  },
+  {
+    "label": "KeyTrap attack on validating resolvers",
+    "citation": "E. Heftrig, H. Schulmann, N. Vogel, M. Waidner. The Harder You Try, The Harder You Fail: The KeyTrap Denial-of-Service Algorithmic Complexity Attacks on DNSSEC. ACM SIGSAC Conference on Computer and Communications Security (CCS), pp. 497–510, 2024.",
+    "doi": "10.1145/3658644.3670389",
+    "catalogId": "ARX-2406.03133v1",
+    "checkedUtc": "2026-12-23",
+    "note": "Shows that the DNSSEC standards’ liberal handling of every key and signature a server sends lets one crafted DNS packet raise a validating resolver’s CPU instruction count about two million times and stall some for hours (CVE-2023-50387): an attack on the validation logic of Exhibits 1 and 2."
+  },
+  {
     "label": "DNSSEC key rollover",
     "citation": "O. Kolkman, W. Mekking, R. Gieben. DNSSEC Operational Practices, Version 2. RFC 6781, RFC Editor, 2012.",
     "doi": "10.17487/RFC6781",
@@ -27,7 +51,7 @@
     "label": "DNSSEC implementation clarifications",
     "citation": "S. Weiler, D. Blacka (eds.). Clarifications and Implementation Notes for DNS Security (DNSSEC). RFC 6840, RFC Editor, 2013.",
     "doi": "10.17487/RFC6840",
-    "catalogId": null,
+    "catalogId": "CL30826",
     "checkedUtc": "2026-12-22",
     "note": "Clarifies the core DNSSEC specifications, including the original-TTL canonicalization rule already documented by the lab."
   },
