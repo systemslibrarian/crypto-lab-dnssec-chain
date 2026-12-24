@@ -203,7 +203,7 @@ npm run capture    # scripts/capture-chain.sh -> src/vectors/pinned-chain.txt
 - `src/dns/name.test.ts` — 20 tests on names and character-strings, including the canonical-order example printed in RFC 4034 §6.1 and the `\DDD` escape rule from RFC 1035 §5.1.
 - `src/challenge/nsec3-guessing.test.ts` — 10 tests for the Challenge: each win condition on its own, every value that a program receives, what is new in every game, and every error message.
 
-**11 more tests check the Python kit**, which has its own separate Python version of the game. `python/fixtures/nsec3-guessing.json` holds the values that the page and the kit must both reproduce: the 16 hashes printed in RFC 5155 Appendices A and B, and one whole zone hashed with the OpenSSL command line, not with this lab's code.
+**18 more tests check the Python kit**, which has its own separate Python version of the game. `python/fixtures/nsec3-guessing.json` holds the values that the page and the kit must both reproduce: the 16 hashes printed in RFC 5155 Appendices A and B, and one whole zone hashed with the OpenSSL command line, not with this lab's code.
 
 **Vector files.** `src/vectors/rfc.ts` (RFC 4034 §5.4, RFC 5155 Appendix A, RFC 6605 §6.1–6.2, RFC 8080 §6.1–6.2 with errata 4935 applied, plus IANA's root anchors), `src/vectors/pinned-chain.txt` (the historical `dig` capture, verbatim), `src/vectors/root-rollover-2026.txt` (dated root-only resolver capture with provenance), `src/vectors/root-anchors.xml` (as fetched from `data.iana.org`), `src/vectors/demo-keys.ts` (published teaching keys).
 
