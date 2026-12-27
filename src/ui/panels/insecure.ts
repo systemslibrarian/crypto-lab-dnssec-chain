@@ -123,7 +123,7 @@ export function renderInsecurePanel(host: HTMLElement): void {
     output,
 
     disclosure(
-      'Show what .com actually sent',
+      'Real .com case: show what .com actually sent',
       para(
         `Two NSEC3 records and their signatures, plus the SOA. Neither NSEC3 is owned by google.com — under Opt-Out the signer is allowed to skip one entirely, so the proof runs through the closest encloser and a covering record with the Opt-Out bit set. The flag is ${optOutSet ? 'set' : 'clear'} on the covering record — read off the record's own Flags octet, not inferred.`
       ),
@@ -147,8 +147,8 @@ export function renderInsecurePanel(host: HTMLElement): void {
 
     el('div', { class: 'callout callout-note' }, [
       el('p', {}, [
-        el('strong', { text: 'Opt-Out is a real weakening, and it is deliberate. ' }),
-        'With the flag set, an unsigned delegation may exist inside a covered gap with no record of its own. That is what makes .com’s NSEC3 chain proportional to the number of SIGNED domains rather than to all of them — and it means a covering record proves less than it appears to. The proof above says so explicitly rather than glossing it.',
+        el('strong', { text: 'In the real .com case, Opt-Out is a real weakening, and it is deliberate. ' }),
+        'With the flag set, an unsigned delegation may exist inside a covered gap with no record of its own. That is what makes .com’s NSEC3 chain proportional to the number of SIGNED domains rather than to all of them — and it means a covering record proves less than it appears to. The checks for the real .com case say so too.',
       ]),
     ])
   );

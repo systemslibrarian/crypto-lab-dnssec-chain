@@ -264,6 +264,16 @@ test('INSECURE carries no failure code; the same delegation without a proof is B
   await expect(page.locator('#insecure-out')).toHaveAttribute('data-status', 'INSECURE');
   await expect(page.locator('#insecure-out .failure-code')).toHaveCount(0);
 
+  // The text about the real .com capture stays on screen, so it says that it
+  // belongs to that case and does not call itself the proof shown above.
+  await expect(page.locator('#panel-insecure')).not.toContainText('The proof above says so');
+  await expect(
+    page.locator('#panel-insecure .disclose-summary', { hasText: 'what .com actually sent' })
+  ).toHaveText(/^\s*Real \.com case/);
+  await expect(page.locator('#panel-insecure .callout-note')).toContainText(
+    'In the real .com case, Opt-Out is a real weakening'
+  );
+
   // Remove the proof as well and the same missing DS becomes a hole.
   await page
     .locator('#panel-insecure')
@@ -560,6 +570,13 @@ test('the synthesized denial is shown as a trade, with its citations checked', a
   await expect(page.locator('#online-out')).toHaveAttribute('data-rcode', 'NOERROR');
   // And the page does not claim it as an NXDOMAIN proof.
   await expect(page.locator('#online-out')).toHaveAttribute('data-nxproof', 'false');
+  // The badge claims only what the NSEC shows: the SOA printed below it does
+  // name other hosts, and a guess can still be tested with a direct query.
+  await expect(page.locator('#online-out')).toContainText('names no neighbours');
+  await expect(page.locator('#online-out')).toContainText('can still test one guessed name');
+  await expect(page.locator('#online-out')).not.toContainText('leaks nothing');
+  // TYPE128 is printed in the type list, so the page says what it means.
+  await expect(page.locator('#online-out')).toContainText('TYPE128 in the type list is NXNAME');
 
   // The cost is stated, not glossed.
   await expect(page.locator('#panel-online')).toContainText('private key lives on a machine that answers the internet');
@@ -578,6 +595,16 @@ test('the synthesized denial is shown as a trade, with its citations checked', a
   await expect(
     page.locator('#panel-online .check-ok .check-label', { hasText: 'RFC 4470 — Standards Track' })
   ).toHaveCount(1);
+
+  // The construction and its cost stay on screen under the pre-computed chain,
+  // so their headings say that they are about signing per query.
+  await page.locator('#panel-online').getByRole('button', { name: 'Pre-computed chain' }).click();
+  await expect(page.locator('#online-out')).toHaveAttribute('data-style', 'precomputed');
+  await expect(page.locator('#panel-online')).toContainText('How the synthesized answer is built');
+  await expect(
+    page.locator('#panel-online').getByLabel('The synthesized interval, from the Cloudflare capture')
+  ).toHaveCount(1);
+  await expect(page.locator('#panel-online')).toContainText('What signing per query costs');
 });
 
 // ── Scoping honesty ────────────────────────────────────────────────────────

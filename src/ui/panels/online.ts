@@ -86,8 +86,8 @@ export function renderOnlinePanel(host: HTMLElement): void {
       comparison,
       el('div', { class: 'reveal' }, [
         el('p', { class: 'prose' }, [
-          badge('ok', 'leaks nothing'),
-          ' The next owner is the queried name with a single NUL octet prepended as a new label — the smallest possible step forward in canonical order. Both endpoints of the "gap" are derived from the question, so the answer contains no name the asker did not already have.',
+          badge('ok', 'names no neighbours'),
+          ' The next owner is the queried name with a single NUL octet prepended as a new label — the smallest possible step forward in canonical order. Both ends of the "gap" come from the question, so the NSEC names no other owner in the zone. A direct query can still test one guessed name.',
         ]),
         recordBlock(lines, 'Captured Cloudflare denial'),
         el('div', { class: 'callout callout-note' }, [
@@ -95,7 +95,7 @@ export function renderOnlinePanel(host: HTMLElement): void {
             el('strong', { text: 'Note the response code. ' }),
             `The status is ${denial.rcodeIsNoError ? 'NOERROR' : 'NXDOMAIN'}, not NXDOMAIN. The server is answering "this name exists and has no A record" rather than "this name does not exist" — which is what "black lies" names. It is also why the two-part NXDOMAIN proof does not apply here: `,
             badge(proof.proven ? 'bad' : 'info', proof.proven ? 'would prove NXDOMAIN' : 'not an NXDOMAIN proof'),
-            ' — running the NXDOMAIN prover against it correctly declines, because there is no wildcard half and none is needed.',
+            ' — running the NXDOMAIN prover against it correctly declines, because there is no wildcard half and none is needed. The TYPE128 in the type list is NXNAME (RFC 9824). It tells software that the name does not exist, even though the status is NOERROR.',
           ]),
         ]),
         checkList(
@@ -121,7 +121,7 @@ export function renderOnlinePanel(host: HTMLElement): void {
     ),
     comparison,
 
-    el('h3', { text: 'The increment, in one line' }),
+    el('h3', { text: 'How the synthesized answer is built' }),
     para(
       'RFC 4470 section 4 defines how to name the smallest name greater than a given one: prepend a label containing a single zero octet. Nothing can sort between them, so an NSEC from the query to that value covers exactly the query and nothing else.'
     ),
@@ -133,13 +133,13 @@ export function renderOnlinePanel(host: HTMLElement): void {
             `next     ${presentName(record.rdata.nextName)}`,
             `types    ${record.rdata.types.map(typeName).join(' ')}`,
           ],
-          'The synthesized interval'
+          'The synthesized interval, from the Cloudflare capture'
         )
       : para('The capture did not include an NSEC record.'),
 
     el('div', { class: 'callout callout-warn' }, [
       el('p', {}, [
-        el('strong', { text: 'What this costs. ' }),
+        el('strong', { text: 'What signing per query costs. ' }),
         'The signature has to be made when the query arrives, so the zone’s private key lives on a machine that answers the internet — the opposite of the offline-signing property that made the enumeration problem exist in the first place. Every denial also becomes a public-key operation, so a stream of queries for random names is a stream of signatures the server must produce. Neither is disqualifying; both belong in the decision.',
       ]),
     ]),
