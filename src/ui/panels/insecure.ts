@@ -147,8 +147,8 @@ export function renderInsecurePanel(host: HTMLElement): void {
 
     el('div', { class: 'callout callout-note' }, [
       el('p', {}, [
-        el('strong', { text: 'In the real .com case, Opt-Out is a real weakening, and it is deliberate. ' }),
-        'With the flag set, an unsigned delegation may exist inside a covered gap with no record of its own. That is what makes .com’s NSEC3 chain proportional to the number of SIGNED domains rather than to all of them — and it means a covering record proves less than it appears to. The checks for the real .com case say so too.',
+        el('strong', { text: 'In the real .com case, Opt-Out weakens the proof, and that is deliberate. ' }),
+        'With the flag set, an unsigned delegation may exist inside a covered gap with no record of its own. That is what makes .com’s NSEC3 chain proportional to the number of SIGNED domains rather than to all of them — and it means a covering record proves less than it appears to. The checks for the real .com case show it: google.com has no NSEC3 record of its own, and the covering record has the Opt-Out flag set.',
       ]),
     ])
   );

@@ -271,7 +271,7 @@ test('INSECURE carries no failure code; the same delegation without a proof is B
     page.locator('#panel-insecure .disclose-summary', { hasText: 'what .com actually sent' })
   ).toHaveText(/^\s*Real \.com case/);
   await expect(page.locator('#panel-insecure .callout-note')).toContainText(
-    'In the real .com case, Opt-Out is a real weakening'
+    'In the real .com case, Opt-Out weakens the proof'
   );
 
   // Remove the proof as well and the same missing DS becomes a hole.
