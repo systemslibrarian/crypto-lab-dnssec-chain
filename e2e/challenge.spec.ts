@@ -9,7 +9,7 @@ const program = (path: string): string =>
 
 const LAB = {
   kind: 'Recover',
-  level: 'Beginner',
+  level: 'Intermediate',
   kit: 'dnssec-chain-python-kit.zip',
   reading: '#further-reading',
   readingItems: 5,

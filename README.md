@@ -63,7 +63,7 @@ The in-page signer selects exactly one denial family for a zone, and `checkDenia
 
 ## Challenge: Recover the Names in Python
 
-The [Challenge panel](https://systemslibrarian.github.io/crypto-lab-dnssec-chain/#challenge) is the last tab. Students write and run Python in it. It has one exercise, at beginner level.
+The [Challenge panel](https://systemslibrarian.github.io/crypto-lab-dnssec-chain/#challenge) is the last tab. Students write and run Python in it. It has one exercise, at intermediate level.
 
 **What the program receives.** Every game signs a new invented zone, `demo.example.`, with the lab's own signer. The zone has 16 names below its own name: 12 start with a label from the candidate list of 1,329 labels, and 4 start with 12 random characters. `oracle.info()` returns what the zone's NSEC3 records show everybody: 17 hashes (the zone's own name has one too), a random salt of 8 bytes, and the number of extra iterations, from 1 to 10. It also returns the candidate list. No real DNS server is asked anything.
 

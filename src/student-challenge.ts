@@ -84,7 +84,7 @@ export function mountDnssecChainChallenge(panel: HTMLElement): StudentWorkspace 
   return mountStudentWorkspace(panel, {
     exercises: [nsec3Guessing],
     kind: 'Recover',
-    level: 'Beginner',
+    level: 'Intermediate',
     heading: 'Challenge',
     kicker: 'STUDENT-WRITTEN PYTHON',
     goal: 'Recover the easy-to-guess names of a zone that shows you only hashes.',
