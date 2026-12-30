@@ -54,9 +54,10 @@ export function keyTag(dnskeyRdata: Uint8Array): number {
   // "at least 32-bit precision, retaining any carry bits", the carries are
   // then folded back in, and only the low 16 bits are the tag. The fold is
   // written with division rather than `>>` on purpose — JavaScript's bitwise
-  // operators coerce to a SIGNED 32-bit integer, and a maximum-length DNSKEY
-  // RDATA can push this accumulator past 2^31, where `ac >> 16` would go
-  // negative and quietly return the wrong tag.
+  // operators coerce to a SIGNED 32-bit integer. A maximum-length DNSKEY
+  // RDATA (65,535 bytes, all 0xff) brings this accumulator to 2,147,450,625,
+  // only 33,023 below 2^31; division keeps the fold correct without relying
+  // on that margin.
   ac += Math.floor(ac / 0x10000) & 0xffff;
   return ac & 0xffff;
 }
